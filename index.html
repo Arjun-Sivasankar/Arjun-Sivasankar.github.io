@@ -240,7 +240,7 @@
 						<button class="sys-btn" type="button" data-act="step">Next stage</button>
 					</div>
 					<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">One stream of audio, two lanes: live text while the clinician spoke, then a speaker-labelled transcript that became the note.</span></figcaption>
-					<p class="fine fine--ink">The sentence and its pace are illustrative. No measured latency is shown.</p>
+					<p class="fine">The sentence and its pace are illustrative. No measured latency is shown.</p>
 				</figure>
 				<div class="case-more">
 					<p>After the conversation, a separate speaker diarization module produced a speaker-segmented transcript. Named entity recognition and LLM structured output turned it into a SOAP note. Each clinic's data was kept isolated from every other clinic's.</p>
@@ -281,8 +281,11 @@
 					</svg>
 				</figure>
 				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">No accuracy figures are shown.</p>
+					</div>
 					<p>Patients used it to upload medical reports and invoices and send them to practitioners at their hospital organization. Frontline, the Next.js medical dashboard, brought it together with MedScribe.</p>
-					<p class="fine">No accuracy figures are shown.</p>
 				</div>
 			</article>
 
@@ -322,9 +325,12 @@
 						<button class="sys-btn" type="button" data-act="step">Next stage</button>
 					</div>
 					<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">Documents were indexed once. Each question then went through the answering lane.</span></figcaption>
-					<p class="fine fine--ink">The pace is illustrative. &ldquo;Under 1 second&rdquo; with batching is the only timing shown as a result.</p>
 				</figure>
 				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">The pace is illustrative. &ldquo;Under 1 second&rdquo; with batching is the only timing shown as a result.</p>
+					</div>
 					<p>Fine-tuned Qwen3-30B-A3B, a mixture-of-experts model, with LoRA for medical conversations in cardiology, hypertension and diabetes, and served it with vLLM on in-house NVIDIA GPUs.</p>
 					<details class="details">
 						<summary>How the model and retrieval were built</summary>
@@ -409,7 +415,6 @@
 						</div>
 						<div class="ladder-plot" role="group" aria-label="Micro-F1 at each step, and the change from step 3"></div>
 						<p class="ladder-say" aria-live="polite">4. + graph paths at test time only, 0.4441. Paths the model was never trained to read made it worse.</p>
-						<p class="fine">Steps 4 to 6 use 1-hop paths. At test time only, 2-hop paths lowered the score as well, on all three backbones. Rare-code results are shown for the two Llama models.</p>
 						<details class="details details--table" open>
 							<summary>The numbers as a table (micro-F1, test set)</summary>
 							<div class="table-wrap">
@@ -439,7 +444,7 @@
 
 					<div class="paths" data-paths data-alpha="0.3">
 						<h4>Which paths get into the prompt</h4>
-						<p class="fine fine--ink">Illustrative: the findings are synthetic and the similarity values are invented. The relation weights, the formula and α = 0.3 are the thesis code's. The thesis kept the top 12 paths; four are shown here. At α = 0.3 an <i>isa</i> path still ranks first, and <i>may_cause</i> enters fourth. No MIMIC-IV records appear on this page.</p>
+						<p class="fine">Illustrative: the findings are synthetic and the similarity values are invented. The relation weights, the formula and α = 0.3 are the thesis code's. The thesis kept the top 12 paths; four are shown here. At α = 0.3 an <i>isa</i> path still ranks first, and <i>may_cause</i> enters fourth. No MIMIC-IV records appear on this page.</p>
 						<div class="paths-controls" hidden>
 							<div class="seg" role="group" aria-label="Ranking">
 								<button class="sys-btn" type="button" data-rank="sim" aria-pressed="false">Similarity only</button>
@@ -466,6 +471,10 @@
 					</div>
 				</div>
 				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">Steps 4 to 6 use 1-hop paths. At test time only, 2-hop paths lowered the score as well, on all three backbones. Rare-code results are shown for the two Llama models.</p>
+					</div>
 					<ul class="case-points">
 						<li>Rare codes gained more in relative terms. On Llama-3.1-8B, the best variant for each took Tail-50 micro-F1 from 0.1250 to 0.1820 (+46%), against +9.7% over all codes.</li>
 					</ul>
@@ -527,7 +536,6 @@
 								<button class="sys-btn" type="button" data-step="1">Next</button>
 								<p class="rag-legend"><span class="ln ln--random"></span>best of 5 random <span class="ln ln--pca"></span>PCA ranking</p>
 							</div>
-							<p class="fine fine--ink">Each random point is the best of five tries. Each k-means point is one layout; the report does not give the number of training runs. This is not a fair test of the methods. All data are simulated.</p>
 						</div>
 						<div class="inn-right">
 							<p class="inn-read" aria-live="polite"><strong>k-means, 10 sensors</strong>, loss 0.8405, +1.5% against all 100.</p>
@@ -562,8 +570,12 @@
 					</div>
 				</div>
 				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">Each random point is the best of five tries. Each k-means point is one layout; the report does not give the number of training runs. This is not a fair test of the methods. All data are simulated.</p>
+						<p class="fine">The k-means selection step is not in the public repo.</p>
+					</div>
 					<p class="case-line">A simulated model of a hydrogen electrolyzer: 10,000 configurations, each mapping 100 sensor values to 510 conductivity values. The invertible network was built in FrEIA and tuned with Optuna.</p>
-					<p class="fine fine--ink">The k-means selection step is not in the public repo.</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/INN-Sensor-Reduction">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
@@ -649,13 +661,17 @@
 							<li data-for="tf32">TF32 bought nothing</li>
 						</ul>
 						<p class="fine race-cold-note" hidden>Cold start: the first CUDA call tuned its kernels, about 1.3 s by the README. A warm-up synthesis at start-up removed it from the first turn.</p>
-						<p class="fine fine--ink">GPU: mean of 20 timed runs per setup, over 4 voices. CPU: mean of 2 timed runs, 1 voice (4 threads: 4.39 and 4.50 s; 16 threads: 4.83 and 4.92 s). One laptop: RTX 5060 Laptop GPU (8 GB), Windows 11.</p>
-						<p class="fine">Shorter text means less waiting. For 44 characters, the CPU took 1.26 s with 4 threads and 2.28 s with 16 (1 run each). No sound is played. Speech-recognition and language-model times are not shown: the repo does not hold them yet.</p>
 					</div>
 				</div>
 				<div class="case-more">
-					<p class="fine fine--ink">Speech pipeline: Hugging Face speech-to-speech v1.0.0 (vendored, Apache-2.0, with small local patches). Mine: the HUD, the desktop bridge and the benchmark.</p>
-					<p class="fine fine--ink">The optional wake word uses the browser's online speech service, and some HUD tools call web services.</p>
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">GPU: mean of 20 timed runs per setup, over 4 voices. CPU: mean of 2 timed runs, 1 voice (4 threads: 4.39 and 4.50 s; 16 threads: 4.83 and 4.92 s). One laptop: RTX 5060 Laptop GPU (8 GB), Windows 11.</p>
+						<p class="fine">No sound is played. Speech-recognition and language-model times are not shown: the repo does not hold them yet.</p>
+						<p class="fine">Speech pipeline: Hugging Face speech-to-speech v1.0.0 (vendored, Apache-2.0, with small local patches). Mine: the HUD, the desktop bridge and the benchmark.</p>
+						<p class="fine">The optional wake word uses the browser's online speech service, and some HUD tools call web services.</p>
+					</div>
+					<p class="fine">Shorter text means less waiting. For 44 characters, the CPU took 1.26 s with 4 threads and 2.28 s with 16 (1 run each).</p>
 					<p class="fine">Pending: one real turn's timings and a short recording of the HUD.</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/VoiceAgent">Read the code on GitHub <span aria-hidden="true">↗</span></a>
@@ -734,8 +750,6 @@
 							<p class="rag-key"><span class="k-enc"></span>encoding <span class="k-search"></span>search <span class="k-rerank"></span>reranking</p>
 						</div>
 						</div>
-						<p class="fine fine--ink">Retrieval and reranking are measured. Generation, RAGAS and the LLM judge are not done yet.</p>
-						<p class="fine">PubMedQA questions come from article titles, so BM25 is a strong baseline. MedCPT was trained on PubMed search logs, so it may have seen these articles.</p>
 						<details class="details details--table" open>
 							<summary>The numbers as a table</summary>
 							<div class="table-wrap">
@@ -759,6 +773,11 @@
 					</div>
 				</div>
 				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">Retrieval and reranking are measured. Generation, RAGAS and the LLM judge are not done yet.</p>
+						<p class="fine">PubMedQA questions come from article titles, so BM25 is a strong baseline. MedCPT was trained on PubMed search logs, so it may have seen these articles.</p>
+					</div>
 					<div class="case-action">
 						<a class="link-arrow" href="https://arjun-sivasankar.github.io/clinical-rag-eval/">See the results page <span aria-hidden="true">↗</span></a>
 					</div>
@@ -894,7 +913,10 @@
 					</div>
 				</div>
 				<div class="case-more">
-					<p class="fine fine--ink">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
+					</div>
 					<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/fhir-agent-bench">Read the code on GitHub <span aria-hidden="true">↗</span></a>
@@ -963,7 +985,7 @@
 						<button class="sys-btn sys-btn--go" type="button" data-demo>Auto demo</button>
 						<button class="sys-btn" type="button" data-reset>Reset count</button>
 					</div>
-					<figcaption class="fine fine--ink">A drawing, with the app's own angle maths, thresholds, state machine and cue wording. The real app tracks 33 MediaPipe landmarks in your video. Known limit: cues can lag or mislead between thresholds.</figcaption>
+					<figcaption class="fine">A drawing, with the app's own angle maths, thresholds, state machine and cue wording. The real app tracks 33 MediaPipe landmarks in your video. Known limit: cues can lag or mislead between thresholds.</figcaption>
 					<p class="sr-only pose-status" aria-live="polite"></p>
 				</figure>
 				<div class="case-more">

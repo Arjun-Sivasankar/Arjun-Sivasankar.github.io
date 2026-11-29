@@ -803,7 +803,11 @@ html:not(.js) .how { display: none; }
 .twin a, .card-links a, .fine a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
 .twin a:hover, .card-links a:hover { text-decoration-color: var(--amber); }
 .fine { margin: 0.6rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--soft); max-width: 70ch; }
-.fine--ink { color: var(--ink); }
+
+/* what a project doesn't show or prove: always visible, below its visual */
+.case-limits { margin-top: 1rem; }
+.case-limits h4 { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.case-limits .fine { margin-top: 0.35rem; }
 
 .details { margin-top: 0.8rem; }
 .details .sys { margin-top: 0.8rem; }
