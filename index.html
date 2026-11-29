@@ -175,15 +175,16 @@
 					<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">A spoken question travelled the full loop and came back as speech.</span></figcaption>
 				</figure>
 				<div class="case-more">
-					<p>A patient-facing conversational clinical assistant for chat and real-time voice: LangGraph agents grounded in the ESC clinical guidelines through RAG, with citations, and MCP tool calls for the patient's details, latest vitals and recent measurements.</p>
 					<div class="case-action">
 						<a class="film-btn" href="/assets/video/superdoc-film.mp4" data-film="superdoc">
 							<span class="film-btn-thumb" aria-hidden="true"><img src="/assets/img/superdoc-film-thumb.jpg" alt="" width="176" height="99" loading="lazy"></span>
 							<span class="film-btn-text">Watch the film<small>One patient's question, all the way through. 40&nbsp;s · silent</small></span>
 						</a>
 					</div>
-					<details class="details">
-						<summary>How SuperDoc was built</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>A patient-facing conversational clinical assistant for chat and real-time voice: LangGraph agents grounded in the ESC clinical guidelines through RAG, with citations, and MCP tool calls for the patient's details, latest vitals and recent measurements.</p>
+						<h4>How SuperDoc was built</h4>
 						<ul class="case-points">
 							<li>A separate rule-based validation layer with deterministic checks wrapped the generation core, designed for EU MDR conformity. Answers that failed validation were held back and flagged for a clinician to review.</li>
 							<li>Tool calling went through MCP, so the assistant could plug into any platform.</li>
@@ -243,9 +244,10 @@
 					<p class="fine">The sentence and its pace are illustrative. No measured latency is shown.</p>
 				</figure>
 				<div class="case-more">
-					<p>After the conversation, a separate speaker diarization module produced a speaker-segmented transcript. Named entity recognition and LLM structured output turned it into a SOAP note. Each clinic's data was kept isolated from every other clinic's.</p>
-					<details class="details">
-						<summary>How MedScribe was built</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>After the conversation, a separate speaker diarization module produced a speaker-segmented transcript. Named entity recognition and LLM structured output turned it into a SOAP note. Each clinic's data was kept isolated from every other clinic's.</p>
+						<h4>How MedScribe was built</h4>
 						<ul class="case-points">
 							<li>Built on open-source models, with streaming NVIDIA Parakeet as its own Docker service. It was chosen because its architecture suits real-time streaming and it is multilingual.</li>
 							<li>Integrated into Frontline, the Next.js medical dashboard I developed, next to DocScan.</li>
@@ -285,7 +287,10 @@
 						<h4>Scope and limits</h4>
 						<p class="fine">No accuracy figures are shown.</p>
 					</div>
-					<p>Patients used it to upload medical reports and invoices and send them to practitioners at their hospital organization. Frontline, the Next.js medical dashboard, brought it together with MedScribe.</p>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>Patients used it to upload medical reports and invoices and send them to practitioners at their hospital organization. Frontline, the Next.js medical dashboard, brought it together with MedScribe.</p>
+					</details>
 				</div>
 			</article>
 
@@ -331,9 +336,10 @@
 						<h4>Scope and limits</h4>
 						<p class="fine">The pace is illustrative. &ldquo;Under 1 second&rdquo; with batching is the only timing shown as a result.</p>
 					</div>
-					<p>Fine-tuned Qwen3-30B-A3B, a mixture-of-experts model, with LoRA for medical conversations in cardiology, hypertension and diabetes, and served it with vLLM on in-house NVIDIA GPUs.</p>
-					<details class="details">
-						<summary>How the model and retrieval were built</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>Fine-tuned Qwen3-30B-A3B, a mixture-of-experts model, with LoRA for medical conversations in cardiology, hypertension and diabetes, and served it with vLLM on in-house NVIDIA GPUs.</p>
+						<h4>How the model and retrieval were built</h4>
 						<ul class="case-points">
 							<li>Document parsing and hierarchical chunking into Qdrant hybrid search, with cross-encoder reranking.</li>
 							<li>Scored with RAGAS and a self-hosted LLM judge, traced in Langfuse and tracked in MLflow. A/B-tested agent prompts and benchmarked open-weight models to pick the baseline.</li>
@@ -415,31 +421,6 @@
 						</div>
 						<div class="ladder-plot" role="group" aria-label="Micro-F1 at each step, and the change from step 3"></div>
 						<p class="ladder-say" aria-live="polite">4. + graph paths at test time only, 0.4441. Paths the model was never trained to read made it worse.</p>
-						<details class="details details--table" open>
-							<summary>The numbers as a table (micro-F1, test set)</summary>
-							<div class="table-wrap">
-							<table class="ladder-table">
-								<thead><tr><th scope="col">Step</th><th scope="col">Llama-3.2-1B</th><th scope="col">Llama-3.1-8B</th><th scope="col">Meditron-8B</th></tr></thead>
-								<tbody>
-									<tr data-short="1. Untuned, asked for codes" data-say="The untuned model, asked for codes directly, scored close to zero."><th scope="row">1. Untuned model, asked for codes</th><td>0.0003</td><td>0.0269</td><td>0.0040</td></tr>
-									<tr data-short="2. Fine-tuned, writes codes" data-say="Fine-tuning with LoRA to write the codes directly helped a lot."><th scope="row">2. Fine-tuned, writes codes</th><td>0.2344</td><td>0.2487</td><td>0.2475</td></tr>
-									<tr data-short="3. Fine-tuned, writes text, grounded" data-say="Writing diagnoses in words and grounding them to codes with SapBERT and FAISS helped more."><th scope="row">3. Fine-tuned, writes diagnoses, grounded with SapBERT and FAISS</th><td>0.4313</td><td>0.4585</td><td>0.4556</td></tr>
-									<tr data-short="4. + graph paths at test time only" data-say="Paths the model was never trained to read made it worse." class="is-dip"><th scope="row">4. Step 3 + graph paths at inference only</th><td>0.3764</td><td>0.4441</td><td>0.4440</td></tr>
-									<tr data-short="5. Trained with graph paths" data-say="Trained with the paths, it beat step 3."><th scope="row">5. Trained with graph paths, unweighted</th><td>0.4452</td><td>0.4732</td><td>0.4700</td></tr>
-									<tr data-short="6. Trained with weighted paths" data-say="Trained to read them, with causal relations weighted highest, it scored best." data-more="That is +9.7% over step 3." class="is-best"><th scope="row">6. Trained with relation-weighted graph paths</th><td>0.4749</td><td>0.5029</td><td>0.5036</td></tr>
-								</tbody>
-							</table>
-							<table class="ladder-tail">
-								<caption>Rare codes, Tail-50 micro-F1</caption>
-								<thead><tr><th scope="col">Step</th><th scope="col">Llama-3.2-1B</th><th scope="col">Llama-3.1-8B</th></tr></thead>
-								<tbody>
-									<tr data-short="Grounded text, no graph" data-say="Rare codes before the graph paths."><th scope="row">3. Grounded text generation</th><td>0.1429</td><td>0.1250</td></tr>
-									<tr data-short="Best graph-trained variant" data-say="In relative terms, rare codes gained more than codes overall." data-more="On Llama-3.1-8B that is +46%, against +9.7% over all codes." class="is-best"><th scope="row">Best graph-trained variant (2-hop, weighted)</th><td>0.1841</td><td>0.1820</td></tr>
-								</tbody>
-							</table>
-							</div>
-							<p class="fine">Source: thesis report, chapter 5.</p>
-						</details>
 					</div>
 
 					<div class="paths" data-paths data-alpha="0.3">
@@ -464,10 +445,6 @@
 							<li data-rel="temporal" data-w="0.7" data-sim="0.60"><span>Chest pain <i>temporal</i> Acute onset</span><b>0.60 · 0.7 · 0.164</b></li>
 						</ol>
 						<p class="paths-say" aria-live="polite">Compared with similarity alone, in: Chest pain may_cause Myocardial infarction. Out: Type 2 diabetes isa Diabetes.</p>
-						<details class="details">
-							<summary>How the score works</summary>
-							<p class="paths-formula">score = (1 − α) × similarity + α × relation weight. Both are min-max normalised over the candidate paths first. Synthetic findings: chest pain, a raised troponin, type 2 diabetes on metformin.</p>
-						</details>
 					</div>
 				</div>
 				<div class="case-more">
@@ -475,14 +452,38 @@
 						<h4>Scope and limits</h4>
 						<p class="fine">Steps 4 to 6 use 1-hop paths. At test time only, 2-hop paths lowered the score as well, on all three backbones. Rare-code results are shown for the two Llama models.</p>
 					</div>
-					<ul class="case-points">
-						<li>Rare codes gained more in relative terms. On Llama-3.1-8B, the best variant for each took Tail-50 micro-F1 from 0.1250 to 0.1820 (+46%), against +9.7% over all codes.</li>
-					</ul>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/MasterThesis">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>The pipeline, and how it was trained</summary>
+					<details class="details details--table" data-project-details open>
+						<summary>Details</summary>
+						<ul class="case-points">
+							<li>Rare codes gained more in relative terms. On Llama-3.1-8B, the best variant for each took Tail-50 micro-F1 from 0.1250 to 0.1820 (+46%), against +9.7% over all codes.</li>
+						</ul>
+						<h4>The numbers as a table (micro-F1, test set)</h4>
+						<div class="table-wrap">
+						<table class="ladder-table">
+							<thead><tr><th scope="col">Step</th><th scope="col">Llama-3.2-1B</th><th scope="col">Llama-3.1-8B</th><th scope="col">Meditron-8B</th></tr></thead>
+							<tbody>
+								<tr data-short="1. Untuned, asked for codes" data-say="The untuned model, asked for codes directly, scored close to zero."><th scope="row">1. Untuned model, asked for codes</th><td>0.0003</td><td>0.0269</td><td>0.0040</td></tr>
+								<tr data-short="2. Fine-tuned, writes codes" data-say="Fine-tuning with LoRA to write the codes directly helped a lot."><th scope="row">2. Fine-tuned, writes codes</th><td>0.2344</td><td>0.2487</td><td>0.2475</td></tr>
+								<tr data-short="3. Fine-tuned, writes text, grounded" data-say="Writing diagnoses in words and grounding them to codes with SapBERT and FAISS helped more."><th scope="row">3. Fine-tuned, writes diagnoses, grounded with SapBERT and FAISS</th><td>0.4313</td><td>0.4585</td><td>0.4556</td></tr>
+								<tr data-short="4. + graph paths at test time only" data-say="Paths the model was never trained to read made it worse." class="is-dip"><th scope="row">4. Step 3 + graph paths at inference only</th><td>0.3764</td><td>0.4441</td><td>0.4440</td></tr>
+								<tr data-short="5. Trained with graph paths" data-say="Trained with the paths, it beat step 3."><th scope="row">5. Trained with graph paths, unweighted</th><td>0.4452</td><td>0.4732</td><td>0.4700</td></tr>
+								<tr data-short="6. Trained with weighted paths" data-say="Trained to read them, with causal relations weighted highest, it scored best." data-more="That is +9.7% over step 3." class="is-best"><th scope="row">6. Trained with relation-weighted graph paths</th><td>0.4749</td><td>0.5029</td><td>0.5036</td></tr>
+							</tbody>
+						</table>
+						<table class="ladder-tail">
+							<caption>Rare codes, Tail-50 micro-F1</caption>
+							<thead><tr><th scope="col">Step</th><th scope="col">Llama-3.2-1B</th><th scope="col">Llama-3.1-8B</th></tr></thead>
+							<tbody>
+								<tr data-short="Grounded text, no graph" data-say="Rare codes before the graph paths."><th scope="row">3. Grounded text generation</th><td>0.1429</td><td>0.1250</td></tr>
+								<tr data-short="Best graph-trained variant" data-say="In relative terms, rare codes gained more than codes overall." data-more="On Llama-3.1-8B that is +46%, against +9.7% over all codes." class="is-best"><th scope="row">Best graph-trained variant (2-hop, weighted)</th><td>0.1841</td><td>0.1820</td></tr>
+							</tbody>
+						</table>
+						</div>
+						<p class="fine">Source: thesis report, chapter 5.</p>
+						<h4>The pipeline, and how it was trained</h4>
 						<figure class="sys sys--mini" data-sys="thesis">
 						<svg viewBox="0 0 480 180" data-m="0 0 320 236" role="img" aria-labelledby="sys4-title">
 							<title id="sys4-title">Thesis pipeline: MIMIC-IV record, UMLS graph paths, LoRA-tuned Llama, ICD-9 codes.</title>
@@ -516,6 +517,8 @@
 							<li>Trained with PyTorch DDP on 3 NVIDIA H100 GPUs under SLURM on the TU Dresden HPC cluster, tracked in Weights &amp; Biases. The UMLS graph was visualized in Neo4j.</li>
 						</ul>
 						<ul class="tags" aria-label="Stack"><li>Llama 3.1</li><li>Hugging Face PEFT</li><li>UMLS</li><li>SapBERT</li><li>FAISS</li><li>PyTorch DDP</li></ul>
+						<h4>How the score works</h4>
+						<p class="paths-formula">score = (1 − α) × similarity + α × relation weight. Both are min-max normalised over the candidate paths first. Synthetic findings: chest pain, a raised troponin, type 2 diabetes on metformin.</p>
 					</details>
 				</div>
 			</article>
@@ -548,25 +551,6 @@
 							</div>
 							<p class="fine">The reconstructions show a smooth region, not single bubbles.</p>
 						</div>
-						<details class="details details--table inn-table" open>
-							<summary>Every selectable layout, with its loss</summary>
-							<ol class="inn-stops">
-								<li data-n="100" data-label="all 100" data-loss="0.828" data-img="s100" data-on="all">All 100 sensors (baseline): 0.828</li>
-								<li data-n="64" data-loss="0.8324" data-img="n64" data-on="12-19 22-29 32-39 42-49 52-59 62-69 72-79 82-89">Naive 8 x 8 sub-grid, 64 sensors: 0.8324</li>
-								<li data-n="36" data-loss="0.8366" data-img="n36" data-on="23-28 33-38 43-48 53-58 63-68 73-78">Naive 6 x 6 sub-grid, 36 sensors: 0.8366</li>
-								<li data-n="16" data-loss="0.8445" data-img="n16" data-on="34-37 44-47 54-57 64-67">Naive 4 x 4 sub-grid, centre, 16 sensors: 0.8445</li>
-								<li data-n="15" data-loss="0.8378" data-img="km15" data-on="20-22 24 25 27-29 70-72 74 77-79">k-means, 15 sensors: 0.8378</li>
-								<li data-n="15" data-loss="0.8369">PCA ranking, 15 sensors: 0.8369</li>
-								<li data-n="15" data-loss="0.8356" data-img="sa15" data-on="1-10 15 16 18 20 21">Simulated annealing, 15 sensors: 0.8356</li>
-								<li data-n="12" data-loss="0.8352" data-on="1 8 18 22 32 38 64 66 72 75 85 87">Genetic algorithm, 12 sensors: 0.8352</li>
-								<li data-n="10" data-loss="0.8413" data-label="PCA">PCA ranking, 10 sensors: 0.8413</li>
-								<li data-n="10" data-loss="0.8405" data-img="km10" data-on="21 23 25 27-29 71 73 76 78" data-label="k-means" data-start>k-means, 10 sensors: 0.8405</li>
-								<li data-n="10" data-loss="0.83887" data-label="random, best of 5">Best of 5 random layouts, 10 sensors: 0.8389</li>
-							</ol>
-							<p class="fine">Average losses from the project report; lower is better. Each k-means layout picks one sensor per cluster of similar readings. <span class="js-only">Faint lines: the report's full random and PCA series, listed below.</span></p>
-							<p class="fine">The report's best of 5 random layouts, as sensors: loss. <span data-series="random">10: 0.83887, 20: 0.83521, 30: 0.83298, 40: 0.83122, 50: 0.83031, 60: 0.82978, 70: 0.82961, 80: 0.82905, 90: 0.82861</span>.</p>
-							<p class="fine">Its PCA ranking, as sensors: loss. <span data-series="pca">10: 0.8413, 15: 0.8369, 20: 0.8351, 25: 0.8351, 30: 0.8337, 35: 0.8329, 40: 0.8319, 45: 0.8311, 50: 0.8304, 55: 0.8299, 60: 0.8298, 65: 0.8296, 70: 0.8294, 75: 0.8292, 80: 0.8291, 85: 0.8289, 90: 0.8291</span>.</p>
-						</details>
 					</div>
 				</div>
 				<div class="case-more">
@@ -575,12 +559,29 @@
 						<p class="fine">Each random point is the best of five tries. Each k-means point is one layout; the report does not give the number of training runs. This is not a fair test of the methods. All data are simulated.</p>
 						<p class="fine">The k-means selection step is not in the public repo.</p>
 					</div>
-					<p class="case-line">A simulated model of a hydrogen electrolyzer: 10,000 configurations, each mapping 100 sensor values to 510 conductivity values. The invertible network was built in FrEIA and tuned with Optuna.</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/INN-Sensor-Reduction">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>How the network handles missing information</summary>
+					<details class="details details--table" data-project-details open>
+						<summary>Details</summary>
+						<h4>Every selectable layout, with its loss</h4>
+						<ol class="inn-stops">
+							<li data-n="100" data-label="all 100" data-loss="0.828" data-img="s100" data-on="all">All 100 sensors (baseline): 0.828</li>
+							<li data-n="64" data-loss="0.8324" data-img="n64" data-on="12-19 22-29 32-39 42-49 52-59 62-69 72-79 82-89">Naive 8 x 8 sub-grid, 64 sensors: 0.8324</li>
+							<li data-n="36" data-loss="0.8366" data-img="n36" data-on="23-28 33-38 43-48 53-58 63-68 73-78">Naive 6 x 6 sub-grid, 36 sensors: 0.8366</li>
+							<li data-n="16" data-loss="0.8445" data-img="n16" data-on="34-37 44-47 54-57 64-67">Naive 4 x 4 sub-grid, centre, 16 sensors: 0.8445</li>
+							<li data-n="15" data-loss="0.8378" data-img="km15" data-on="20-22 24 25 27-29 70-72 74 77-79">k-means, 15 sensors: 0.8378</li>
+							<li data-n="15" data-loss="0.8369">PCA ranking, 15 sensors: 0.8369</li>
+							<li data-n="15" data-loss="0.8356" data-img="sa15" data-on="1-10 15 16 18 20 21">Simulated annealing, 15 sensors: 0.8356</li>
+							<li data-n="12" data-loss="0.8352" data-on="1 8 18 22 32 38 64 66 72 75 85 87">Genetic algorithm, 12 sensors: 0.8352</li>
+							<li data-n="10" data-loss="0.8413" data-label="PCA">PCA ranking, 10 sensors: 0.8413</li>
+							<li data-n="10" data-loss="0.8405" data-img="km10" data-on="21 23 25 27-29 71 73 76 78" data-label="k-means" data-start>k-means, 10 sensors: 0.8405</li>
+							<li data-n="10" data-loss="0.83887" data-label="random, best of 5">Best of 5 random layouts, 10 sensors: 0.8389</li>
+						</ol>
+						<p class="fine">Average losses from the project report; lower is better. Each k-means layout picks one sensor per cluster of similar readings. <span class="js-only">Faint lines: the report's full random and PCA series, listed below.</span></p>
+						<p class="fine">The report's best of 5 random layouts, as sensors: loss. <span data-series="random">10: 0.83887, 20: 0.83521, 30: 0.83298, 40: 0.83122, 50: 0.83031, 60: 0.82978, 70: 0.82961, 80: 0.82905, 90: 0.82861</span>.</p>
+						<p class="fine">Its PCA ranking, as sensors: loss. <span data-series="pca">10: 0.8413, 15: 0.8369, 20: 0.8351, 25: 0.8351, 30: 0.8337, 35: 0.8329, 40: 0.8319, 45: 0.8311, 50: 0.8304, 55: 0.8299, 60: 0.8298, 65: 0.8296, 70: 0.8294, 75: 0.8292, 80: 0.8291, 85: 0.8289, 90: 0.8291</span>.</p>
+						<h4>How the network handles missing information</h4>
 						<figure class="sys sys--mini" data-sys="inn">
 						<svg viewBox="0 0 480 120" data-m="0 0 320 300" role="img" aria-labelledby="sys-inn-title">
 							<title id="sys-inn-title">Simulated sensor readings and random latent values go into an invertible network, which outputs a conductivity map.</title>
@@ -597,6 +598,7 @@
 						</div>
 						<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">The architecture is invertible. This project trained and tested field → conductivity only.</span></figcaption>
 					</figure>
+						<p class="case-line">A simulated model of a hydrogen electrolyzer: 10,000 configurations, each mapping 100 sensor values to 510 conductivity values. The invertible network was built in FrEIA and tuned with Optuna.</p>
 					</details>
 				</div>
 			</article>
@@ -671,13 +673,12 @@
 						<p class="fine">Speech pipeline: Hugging Face speech-to-speech v1.0.0 (vendored, Apache-2.0, with small local patches). Mine: the HUD, the desktop bridge and the benchmark.</p>
 						<p class="fine">The optional wake word uses the browser's online speech service, and some HUD tools call web services.</p>
 					</div>
-					<p class="fine">Shorter text means less waiting. For 44 characters, the CPU took 1.26 s with 4 threads and 2.28 s with 16 (1 run each).</p>
-					<p class="fine">Pending: one real turn's timings and a short recording of the HUD.</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/VoiceAgent">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>The pipeline, what I built, and the README's reading</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<h4>The pipeline, what I built, and the README's reading</h4>
 						<figure class="sys sys--mini" data-sys="voicepipe">
 						<svg viewBox="0 0 480 186" data-m="0 0 320 264" role="img" aria-labelledby="sys-voice-title">
 							<title id="sys-voice-title">VoiceAgent pipeline: microphone, voice activity detection, streaming speech to text, a hosted language model outside the laptop, text to speech, back to the browser HUD. The speech pipeline and HUD server run locally. The language model is hosted.</title>
@@ -704,6 +705,8 @@
 							<li>The README's reading, which this test does not prove: TF32 does not help a model built mostly of LSTMs and convolutions, and with a model this small, extra CPU threads cost more in synchronisation than they give back. On the long text, the two thread counts tied at 9.27 and 9.29 s to first audio (1 run each).</li>
 							<li>Peak VRAM about 0.9 GB with autocast, about 1.1 GB in fp32.</li>
 						</ul>
+						<p class="fine">Shorter text means less waiting. For 44 characters, the CPU took 1.26 s with 4 threads and 2.28 s with 16 (1 run each).</p>
+						<p class="fine">Pending: one real turn's timings and a short recording of the HUD.</p>
 					</details>
 					<div class="case-links">
 						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's voice loop</a>. This is separate personal code.</p>
@@ -750,26 +753,6 @@
 							<p class="rag-key"><span class="k-enc"></span>encoding <span class="k-search"></span>search <span class="k-rerank"></span>reranking</p>
 						</div>
 						</div>
-						<details class="details details--table" open>
-							<summary>The numbers as a table</summary>
-							<div class="table-wrap">
-							<table class="rag-table">
-								<thead><tr><th scope="col">Pipeline</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MRR@10</th><th scope="col">nDCG@10</th><th scope="col">p50 / p95 ms</th></tr></thead>
-								<tbody>
-									<tr data-id="bm25" data-fam="none" data-r1="0.793" data-r5="0.908" data-r10="0.934" data-mrr="0.843" data-ndcg="0.865" data-p50="17" data-p95="30" data-enc="0" data-search="17" data-rerank="0" data-sig="The baseline."><th scope="row">BM25</th><td>0.793</td><td>0.908</td><td>0.934</td><td>0.843</td><td>0.865</td><td>17 / 30</td></tr>
-									<tr data-id="dense" data-fam="none" data-r1="0.822" data-r5="0.952" data-r10="0.968" data-mrr="0.878" data-ndcg="0.900" data-p50="30" data-p95="51" data-enc="11" data-search="18" data-rerank="0" data-sig="+2.9 points over BM25, not conclusive (Holm p = 0.086)."><th scope="row">Dense bge-small</th><td>0.822</td><td>0.952</td><td>0.968</td><td>0.878</td><td>0.900</td><td>30 / 51</td></tr>
-									<tr data-id="rrf" data-fam="none" data-r1="0.829" data-r5="0.959" data-r10="0.977" data-mrr="0.885" data-ndcg="0.908" data-p50="32" data-p95="55" data-enc="11" data-search="19" data-rerank="0" data-sig="+3.6 points over BM25, Holm p = 0.00065."><th scope="row">Hybrid RRF</th><td>0.829</td><td>0.959</td><td>0.977</td><td>0.885</td><td>0.908</td><td>32 / 55</td></tr>
-									<tr data-id="dbsf" data-fam="none" data-r1="0.843" data-r5="0.958" data-r10="0.972" data-mrr="0.893" data-ndcg="0.913" data-p50="31" data-p95="54" data-enc="11" data-search="18" data-rerank="0" data-sig="+5.0 points over BM25, Holm p = 5.8e-06."><th scope="row">Hybrid DBSF</th><td>0.843</td><td>0.958</td><td>0.972</td><td>0.893</td><td>0.913</td><td>31 / 54</td></tr>
-									<tr data-id="bge" data-fam="chunks" data-r1="0.660" data-r5="0.878" data-r10="0.939" data-mrr="0.754" data-ndcg="0.798" data-p50="195" data-p95="264" data-enc="20" data-search="19" data-rerank="153" data-sig="−18.3 points against hybrid DBSF, Holm p = 1e-32."><th scope="row">+ bge-reranker-base, chunks</th><td>0.660</td><td>0.878</td><td>0.939</td><td>0.754</td><td>0.798</td><td>195 / 264</td></tr>
-									<tr data-id="bge" data-fam="abstracts" data-r1="0.831" data-r5="0.949" data-r10="0.971" data-mrr="0.883" data-ndcg="0.905" data-p50="149" data-p95="199" data-enc="20" data-search="17" data-rerank="109" data-sig="−1.2 points against hybrid DBSF, not conclusive (Holm p = 0.64)."><th scope="row">+ bge-reranker-base, abstracts</th><td>0.831</td><td>0.949</td><td>0.971</td><td>0.883</td><td>0.905</td><td>149 / 199</td></tr>
-									<tr data-id="minilm" data-fam="chunks" data-r1="0.832" data-r5="0.939" data-r10="0.963" data-mrr="0.880" data-ndcg="0.901" data-p50="80" data-p95="117" data-enc="19" data-search="19" data-rerank="41" data-sig="−1.1 points against hybrid DBSF, not conclusive (Holm p = 0.64)."><th scope="row">+ MiniLM-L6, chunks</th><td>0.832</td><td>0.939</td><td>0.963</td><td>0.880</td><td>0.901</td><td>80 / 117</td></tr>
-									<tr data-id="minilm" data-fam="abstracts" data-r1="0.864" data-r5="0.959" data-r10="0.974" data-mrr="0.905" data-ndcg="0.922" data-p50="73" data-p95="107" data-enc="19" data-search="19" data-rerank="33" data-sig="+2.1 points over hybrid DBSF, not conclusive (Holm p = 0.12)."><th scope="row">+ MiniLM-L6, abstracts</th><td>0.864</td><td>0.959</td><td>0.974</td><td>0.905</td><td>0.922</td><td>73 / 107</td></tr>
-									<tr data-id="medcpt" data-fam="chunks" data-r1="0.872" data-r5="0.967" data-r10="0.981" data-mrr="0.915" data-ndcg="0.931" data-p50="168" data-p95="234" data-enc="20" data-search="18" data-rerank="127" data-sig="+2.9 points over hybrid DBSF, Holm p = 0.014."><th scope="row">+ MedCPT, chunks</th><td>0.872</td><td>0.967</td><td>0.981</td><td>0.915</td><td>0.931</td><td>168 / 234</td></tr>
-									<tr data-id="medcpt" data-fam="abstracts" data-r1="0.892" data-r5="0.975" data-r10="0.979" data-mrr="0.930" data-ndcg="0.943" data-p50="136" data-p95="182" data-enc="20" data-search="16" data-rerank="99" data-sig="+4.9 points over hybrid DBSF, Holm p = 4.3e-06."><th scope="row">+ MedCPT, abstracts</th><td>0.892</td><td>0.975</td><td>0.979</td><td>0.930</td><td>0.943</td><td>136 / 182</td></tr>
-								</tbody>
-							</table>
-							</div>
-						</details>
 					</div>
 				</div>
 				<div class="case-more">
@@ -781,8 +764,27 @@
 					<div class="case-action">
 						<a class="link-arrow" href="https://arjun-sivasankar.github.io/clinical-rag-eval/">See the results page <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>How it was measured</summary>
+					<details class="details details--table" data-project-details open>
+						<summary>Details</summary>
+						<h4>The numbers as a table</h4>
+						<div class="table-wrap">
+						<table class="rag-table">
+							<thead><tr><th scope="col">Pipeline</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MRR@10</th><th scope="col">nDCG@10</th><th scope="col">p50 / p95 ms</th></tr></thead>
+							<tbody>
+								<tr data-id="bm25" data-fam="none" data-r1="0.793" data-r5="0.908" data-r10="0.934" data-mrr="0.843" data-ndcg="0.865" data-p50="17" data-p95="30" data-enc="0" data-search="17" data-rerank="0" data-sig="The baseline."><th scope="row">BM25</th><td>0.793</td><td>0.908</td><td>0.934</td><td>0.843</td><td>0.865</td><td>17 / 30</td></tr>
+								<tr data-id="dense" data-fam="none" data-r1="0.822" data-r5="0.952" data-r10="0.968" data-mrr="0.878" data-ndcg="0.900" data-p50="30" data-p95="51" data-enc="11" data-search="18" data-rerank="0" data-sig="+2.9 points over BM25, not conclusive (Holm p = 0.086)."><th scope="row">Dense bge-small</th><td>0.822</td><td>0.952</td><td>0.968</td><td>0.878</td><td>0.900</td><td>30 / 51</td></tr>
+								<tr data-id="rrf" data-fam="none" data-r1="0.829" data-r5="0.959" data-r10="0.977" data-mrr="0.885" data-ndcg="0.908" data-p50="32" data-p95="55" data-enc="11" data-search="19" data-rerank="0" data-sig="+3.6 points over BM25, Holm p = 0.00065."><th scope="row">Hybrid RRF</th><td>0.829</td><td>0.959</td><td>0.977</td><td>0.885</td><td>0.908</td><td>32 / 55</td></tr>
+								<tr data-id="dbsf" data-fam="none" data-r1="0.843" data-r5="0.958" data-r10="0.972" data-mrr="0.893" data-ndcg="0.913" data-p50="31" data-p95="54" data-enc="11" data-search="18" data-rerank="0" data-sig="+5.0 points over BM25, Holm p = 5.8e-06."><th scope="row">Hybrid DBSF</th><td>0.843</td><td>0.958</td><td>0.972</td><td>0.893</td><td>0.913</td><td>31 / 54</td></tr>
+								<tr data-id="bge" data-fam="chunks" data-r1="0.660" data-r5="0.878" data-r10="0.939" data-mrr="0.754" data-ndcg="0.798" data-p50="195" data-p95="264" data-enc="20" data-search="19" data-rerank="153" data-sig="−18.3 points against hybrid DBSF, Holm p = 1e-32."><th scope="row">+ bge-reranker-base, chunks</th><td>0.660</td><td>0.878</td><td>0.939</td><td>0.754</td><td>0.798</td><td>195 / 264</td></tr>
+								<tr data-id="bge" data-fam="abstracts" data-r1="0.831" data-r5="0.949" data-r10="0.971" data-mrr="0.883" data-ndcg="0.905" data-p50="149" data-p95="199" data-enc="20" data-search="17" data-rerank="109" data-sig="−1.2 points against hybrid DBSF, not conclusive (Holm p = 0.64)."><th scope="row">+ bge-reranker-base, abstracts</th><td>0.831</td><td>0.949</td><td>0.971</td><td>0.883</td><td>0.905</td><td>149 / 199</td></tr>
+								<tr data-id="minilm" data-fam="chunks" data-r1="0.832" data-r5="0.939" data-r10="0.963" data-mrr="0.880" data-ndcg="0.901" data-p50="80" data-p95="117" data-enc="19" data-search="19" data-rerank="41" data-sig="−1.1 points against hybrid DBSF, not conclusive (Holm p = 0.64)."><th scope="row">+ MiniLM-L6, chunks</th><td>0.832</td><td>0.939</td><td>0.963</td><td>0.880</td><td>0.901</td><td>80 / 117</td></tr>
+								<tr data-id="minilm" data-fam="abstracts" data-r1="0.864" data-r5="0.959" data-r10="0.974" data-mrr="0.905" data-ndcg="0.922" data-p50="73" data-p95="107" data-enc="19" data-search="19" data-rerank="33" data-sig="+2.1 points over hybrid DBSF, not conclusive (Holm p = 0.12)."><th scope="row">+ MiniLM-L6, abstracts</th><td>0.864</td><td>0.959</td><td>0.974</td><td>0.905</td><td>0.922</td><td>73 / 107</td></tr>
+								<tr data-id="medcpt" data-fam="chunks" data-r1="0.872" data-r5="0.967" data-r10="0.981" data-mrr="0.915" data-ndcg="0.931" data-p50="168" data-p95="234" data-enc="20" data-search="18" data-rerank="127" data-sig="+2.9 points over hybrid DBSF, Holm p = 0.014."><th scope="row">+ MedCPT, chunks</th><td>0.872</td><td>0.967</td><td>0.981</td><td>0.915</td><td>0.931</td><td>168 / 234</td></tr>
+								<tr data-id="medcpt" data-fam="abstracts" data-r1="0.892" data-r5="0.975" data-r10="0.979" data-mrr="0.930" data-ndcg="0.943" data-p50="136" data-p95="182" data-enc="20" data-search="16" data-rerank="99" data-sig="+4.9 points over hybrid DBSF, Holm p = 4.3e-06."><th scope="row">+ MedCPT, abstracts</th><td>0.892</td><td>0.975</td><td>0.979</td><td>0.930</td><td>0.943</td><td>136 / 182</td></tr>
+							</tbody>
+						</table>
+						</div>
+						<h4>How it was measured</h4>
 						<ul class="case-points">
 							<li>1,000 PubMedQA questions over 62,249 abstracts in 207,664 chunks, one query at a time on a laptop GPU (RTX 5060, 8 GB).</li>
 							<li>BM25, dense, two hybrid fusions (RRF and DBSF) in Qdrant, and three cross-encoder rerankers, which re-score the hybrid DBSF candidates.</li>
@@ -917,16 +919,17 @@
 						<h4>Scope and limits</h4>
 						<p class="fine">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
 					</div>
-					<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/fhir-agent-bench">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>The tools and the questions</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<h4>The tools and the questions</h4>
 						<ul class="case-points">
 							<li>Six read-only tools: search_patients, get_patient, get_observations, get_medications, get_conditions and get_allergies. Every argument is validated. The audit log is fail-closed: if the line cannot be written, the call returns no data.</li>
 							<li>41 questions: 21 lookups, 9 filtered, 3 multi-step and 8 that must be refused. The agent ends with a structured answer, so it cannot pass by listing every value or hedging.</li>
 						</ul>
+						<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
 					</details>
 					<div class="case-links">
 						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's MCP tool calls</a>. This is separate personal code.</p>
@@ -989,12 +992,13 @@
 					<p class="sr-only pose-status" aria-live="polite"></p>
 				</figure>
 				<div class="case-more">
-					<p>A Streamlit app: MediaPipe Pose on an uploaded video, joint angles, repetition counting, live form cues and a session report. It runs on the CPU, and the video never leaves the machine.</p>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/AI-Enabled-Fitness-App">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
-					<details class="details">
-						<summary>The rules it follows</summary>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>A Streamlit app: MediaPipe Pose on an uploaded video, joint angles, repetition counting, live form cues and a session report. It runs on the CPU, and the video never leaves the machine.</p>
+						<h4>The rules it follows</h4>
 						<dl class="pose-rules">
 						<div><dt>Push-up</dt><dd>Up above 150°, down below 90°. Cues: Extend Arms Fully, Go Lower.</dd></div>
 						<div><dt>Squat</dt><dd>Up above 165°, down below 90°. Cues: Stand Straighter, Go Deeper.</dd></div>
@@ -1198,6 +1202,6 @@
 </footer>
 
 <script src="/assets/js/site.js?v=21" defer></script>
-<script src="/assets/js/showcase.js?v=4" defer></script>
+<script src="/assets/js/showcase.js?v=5" defer></script>
 </body>
 </html>

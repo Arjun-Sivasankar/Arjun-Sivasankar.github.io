@@ -88,7 +88,7 @@
 		var plot = root.querySelector('.rag-plot');
 		var panel = root.querySelector('.rag-panel');
 		var key = panel.querySelector('.rag-key');
-		var rows = all('.rag-table tbody tr', root);
+		var rows = all('.rag-table tbody tr', root.closest('article'));
 		var order = [];
 		rows.forEach(function (row) { var id = row.getAttribute('data-id'); if (order.indexOf(id) < 0) { order.push(id); } });
 		var short = { bm25: 'BM25', dense: 'Dense', rrf: 'Hybrid RRF', dbsf: 'Hybrid DBSF', bge: 'bge-reranker', minilm: 'MiniLM', medcpt: 'MedCPT' };
@@ -409,7 +409,8 @@
 		var plot = root.querySelector('.ladder-plot');
 		var say = root.querySelector('.ladder-say');
 		var build = root.querySelector('[data-build]');
-		var tables = { all: all('.ladder-table tbody tr', root), tail: all('.ladder-tail tbody tr', root) };
+		var article = root.closest('article'); /* the tables are in Details */
+		var tables = { all: all('.ladder-table tbody tr', article), tail: all('.ladder-tail tbody tr', article) };
 		var backbone = 1, scope = 'all', shown = 0, clock = 0, building = false, items = [], W = 0;
 
 		function value(row) { return Number(row.cells[backbone + 1].textContent); }
@@ -602,7 +603,8 @@
 	   The sensor axis is logarithmic, so 10 to 16 sensors are not one blob. */
 
 	function sensors(root) {
-		var stops = all('.inn-stops li', root);
+		var article = root.closest('article'); /* the layouts and series are in Details */
+		var stops = all('.inn-stops li', article);
 		var plot = root.querySelector('.inn-plot');
 		var read = root.querySelector('.inn-read');
 		var view = root.querySelector('.inn-view');
@@ -647,7 +649,7 @@
 			});
 			svg('text', { 'class': 'rp-title', x: W - R, y: H - 4, 'text-anchor': 'end' }, s, 'sensors (log scale)');
 			['random', 'pca'].forEach(function (kind) {
-				var points = root.querySelector('[data-series=' + kind + ']').textContent.split(', ').map(function (pair) {
+				var points = article.querySelector('[data-series=' + kind + ']').textContent.split(', ').map(function (pair) {
 					var p = pair.split(': ').map(Number);
 					return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1);
 				});
@@ -979,7 +981,7 @@
 			all('[hidden]', root).forEach(function (el) {
 				if (!el.classList.contains('race-cold-note')) { el.hidden = false; }
 			});
-			all('.details--table', root).forEach(function (details) { details.open = false; });
+			all('.details--table', root.closest('article')).forEach(function (details) { details.open = false; });
 			all('.trace-more', root).forEach(function (more) {
 				all('.trace', more).forEach(function (trace) { more.parentNode.appendChild(trace); });
 				more.parentNode.removeChild(more);

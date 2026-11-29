@@ -507,7 +507,7 @@ h3 {
 	text-wrap: balance;
 }
 
-.case-more > p:not(.twin):not(.fine), .case-line {
+[data-project-details] > p:not(.fine):not(.paths-formula) {
 	margin: 1rem 0 0;
 	color: var(--muted);
 	max-width: 56ch;
@@ -811,7 +811,6 @@ html:not(.js) .how { display: none; }
 
 .details { margin-top: 0.8rem; }
 .details .sys { margin-top: 0.8rem; }
-.ladder + .case-points { margin-top: 0.6rem; }
 .details > summary {
 	display: inline-flex; align-items: center; gap: 0.5rem;
 	min-height: 32px;
@@ -820,6 +819,11 @@ html:not(.js) .how { display: none; }
 }
 .details > summary::-webkit-details-marker { display: none; }
 .details > .sys + .case-points { margin-top: 1rem; }
+[data-project-details] { max-width: 62rem; }
+[data-project-details] > h4 { margin: 1.5rem 0 0; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+[data-project-details] > h4 + .case-points, [data-project-details] > summary + .case-points { margin-top: 0.7rem; }
+[data-project-details] > .sys { max-width: 44rem; }
+[data-project-details][open] { padding-bottom: 0.6rem; }
 .rag-legend .nowrap { display: inline-flex; align-items: center; gap: 0.5rem; }
 .details > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; font-size: 0.8rem; line-height: 1; }
 .details[open] > summary::before { content: "−"; }
@@ -1034,7 +1038,6 @@ html:not(.js) .js-only { display: none; }
 
 .inn { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 1rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .inn-left, .inn-right { min-width: 0; }
-.inn-table { grid-column: 1 / -1; margin: 0; }
 .inn-plot { padding: 0.6rem; border: 1px solid var(--line-soft); border-radius: 18px; background: var(--surface); }
 .inn-plot[hidden], .inn-nav[hidden], .inn-view[hidden], .inn-maps[hidden] { display: none; }
 /* the note is about the maps, so it goes when they do */
@@ -1233,7 +1236,7 @@ html:not(.js) .fab-side { display: none; }
 	.card > p:not(.kicker):not(.card-links) { font-size: 0.9rem; }
 	.card-grid, .card-strip { padding-top: 1.2rem; gap: 1.2rem; }
 	.hook { font-size: 1.02rem; line-height: 1.4; }
-	.case-more > p:not(.twin):not(.fine), .case-line { font-size: 0.92rem; line-height: 1.5; }
+	[data-project-details] > p:not(.fine):not(.paths-formula) { font-size: 0.92rem; line-height: 1.5; }
 	.case-points { font-size: 0.9rem; line-height: 1.5; }
 	.chapter-head .prose { font-size: 0.94rem; line-height: 1.5; }
 	.card p, .creds p { line-height: 1.5; }
@@ -1638,13 +1641,13 @@ html:not(.js) .fab-side { display: none; }
 	.nav, .foot-links, .hero-media, .skip, .intro, .hero::before, .hero::after { display: none; }
 	.card, .stratum, .creds li, .trace, .path-list li, .race-lanes, .inn-plot, .inn-view, .index a { break-inside: avoid; }
 	.chapter-head, .case-intro { break-after: avoid; }
-	.chapter-head, .case-intro, .details:not(.details--table):not(.trace-more) { break-inside: avoid; }
+	.chapter-head, .case-intro, .details:not([data-project-details]):not(.trace-more) { break-inside: avoid; }
 	.node.on rect { fill: #fff; }
 	.section--statement, .section--cta, .sys, .paths, .pose, .rag-plot, .inn-plot, .card-visual { background: #fff; }
 	.ip-line { stroke: #777; }
 	.sys-btn[aria-pressed="true"] { background: #fff; color: #111; }
 	.inn-view { max-width: 30rem; }
-	.prose, .case-more p, .case-line, .case-points, .timeline p, .stratum-tools, .roles dd, .creds p { color: #222; }
+	.prose, .case-more p, .case-points, .timeline p, .stratum-tools, .roles dd, .creds p { color: #222; }
 	.strata-rail, .stratum::before { display: none; }
 	.hero-field, .thread, .thread-tick, .sys-controls, .film-btn, .race-controls, .rag-controls, .rag-nav, .fab-controls, .pose-controls, .paths-controls, .seg, .range, .how, .pr-label, .inn-nav, .fab-why { display: none !important; }
 	.details > summary::before { display: none; }
