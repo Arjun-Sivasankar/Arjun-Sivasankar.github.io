@@ -969,27 +969,61 @@
 
 	/* ------------------------------------------------------------ current section in the nav */
 
+	/* a little below where links land, so a link's target is always the current one */
+	function readingLine() {
+		return (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 24;
+	}
+
+	/* onChange gets the last item (page order) whose top is at or above the reading line, or null.
+	   The 1 px root ends on the line, so the observer and the test below share one edge. */
+	function watchLine(items, onChange) {
+		if (!items.length || !hasIO()) { return; }
+		var io = null;
+		var line = 0;
+		var current;
+		function apply() {
+			var found = null;
+			items.forEach(function (el) { if (el.getBoundingClientRect().top <= line) { found = el; } });
+			if (found !== current) { current = found; onChange(found); }
+		}
+		function build() {
+			if (io) { io.disconnect(); }
+			line = Math.round(readingLine());
+			io = new IntersectionObserver(apply, { rootMargin: (1 - line) + 'px 0px ' + (line - window.innerHeight) + 'px 0px' });
+			items.forEach(function (el) { io.observe(el); });
+			apply();
+		}
+		var jumps = new IntersectionObserver(apply);
+		items.forEach(function (el) { jumps.observe(el); });
+		build();
+		window.addEventListener('resize', debounce(build, 150));
+	}
+	window.__watchLine = watchLine;
+
 	var links = all('.nav-links a');
 
 	if (links.length && hasIO()) {
 		var byId = {};
 		links.forEach(function (link) { byId[link.getAttribute('href').slice(1)] = link; });
 
-		var spy = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (!entry.isIntersecting) { return; }
-				links.forEach(function (link) { link.classList.remove('is-current'); });
-				var link = byId[entry.target.id];
-				if (link) { link.classList.add('is-current'); }
-			});
-		}, { rootMargin: '-45% 0px -50% 0px' });
+		var section = null;
+		var contact = document.querySelector('.section--cta');
+		var atContact = false;
+		var mark = function () {
+			var current = section && !atContact ? byId[section.id] : null;
+			links.forEach(function (link) { link.classList.toggle('is-current', link === current); });
+		};
 
-		Object.keys(byId).forEach(function (id) {
-			var section = document.getElementById(id);
-			if (section) { spy.observe(section); }
-		});
 		/* parts with no nav entry clear the marker, so it never points at the wrong section */
-		all('.hero, .section--statement, .section--cta, .foot').forEach(function (part) { spy.observe(part); });
+		watchLine(all('.hero, #index, .chapter, #about, .section--cta, .foot'), function (el) { section = el; mark(); });
+
+		/* the contact section is short, so it may never reach the reading line */
+		if (contact) {
+			new IntersectionObserver(function (entries) {
+				atContact = entries[entries.length - 1].isIntersecting;
+				mark();
+			}, { rootMargin: '0px 0px -50% 0px' }).observe(contact);
+		}
 	}
 
 	/* ------------------------------------------------------------ the 58% line
