@@ -496,7 +496,7 @@ h3 {
 	padding-block: clamp(2rem, 3.5vw, 2.75rem);
 	border-top: 1px solid var(--line-soft);
 }
-.case > figure { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.case > .case-visual { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .case > .case-intro, .case > .case-more { grid-column: 1; }
 
 .case h3 {
@@ -538,7 +538,11 @@ h3 {
 }
 
 .case .tags { margin-top: 1.4rem; }
-.case .link-arrow { margin-top: 1.4rem; }
+.case-action { margin-top: 1.2rem; }
+.case-action .film-btn { margin-top: 0; }
+.case-links { margin-top: 0.8rem; }
+.case-links > * + * { margin-top: 0.5rem; }
+.case-links .twin:first-child, .case-links .card-links:first-child { margin-top: 0; }
 
 .tags {
 	display: flex;
@@ -558,7 +562,7 @@ h3 {
 /* below 1160 px half a page is too narrow for a 480-unit diagram with 12 px labels */
 @media (max-width: 1159px) {
 	.case { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
-	.case > figure, .case > .case-intro, .case > .case-more { grid-column: 1; grid-row: auto; }
+	.case > .case-visual, .case > .case-intro, .case > .case-more { grid-column: 1; grid-row: auto; }
 	.case .sys, .pose { max-width: 44rem; }
 }
 
@@ -791,6 +795,7 @@ h3 {
 .js .chapter-head .label.is-lit::before { background: var(--amber); }
 
 .kicker { margin: 0 0 0.6rem; font-size: 0.82rem; color: var(--soft); }
+.kicker .badge { margin-left: 0.35rem; }
 .hook { margin: 0.7rem 0 0; font-size: clamp(1.08rem, 1.5vw, 1.22rem); line-height: 1.45; color: var(--ink); max-width: 52ch; text-wrap: pretty; }
 .how { margin: 0.6rem 0 0; font-size: 0.86rem; color: var(--soft); }
 html:not(.js) .how { display: none; }
@@ -817,7 +822,7 @@ html:not(.js) .how { display: none; }
 .details > summary:hover { color: var(--ink); }
 .details .tags { margin-top: 1rem; }
 
-.badge { display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.74rem; color: var(--ink); }
+.badge { display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.75rem; color: var(--ink); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0; }
 .chip {
@@ -838,17 +843,7 @@ html:not(.js) .how { display: none; }
 .case-body--two { column-gap: clamp(1.5rem, 3vw, 2.5rem); }
 .case-body--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 1159px) { .case-body--two { grid-template-columns: minmax(0, 1fr); } }
-.case-foot {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 0.6rem clamp(2rem, 5vw, 4rem);
-	margin-top: 1rem;
-	align-items: start;
-}
-.case-foot .case-points { margin-top: 0; }
-.case-foot .link-arrow, .case-foot .card-links { margin-top: 0.8rem; }
-/* the fold beside the points holds a diagram too */
-@media (max-width: 1199px) { .case-foot { grid-template-columns: minmax(0, 1fr); } }
+.case--wide > .case-more { margin-top: 1rem; }
 
 /* shared controls */
 .seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -1035,7 +1030,6 @@ html:not(.js) .js-only { display: none; }
 
 .inn { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 1rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .inn-left, .inn-right { min-width: 0; }
-.inn-left > .how { margin: 0 0 0.6rem; }
 .inn-table { grid-column: 1 / -1; margin: 0; }
 .inn-plot { padding: 0.6rem; border: 1px solid var(--line-soft); border-radius: 18px; background: var(--surface); }
 .inn-plot[hidden], .inn-nav[hidden], .inn-view[hidden], .inn-maps[hidden] { display: none; }
@@ -1653,8 +1647,8 @@ html:not(.js) .fab-side { display: none; }
 	.js .fab .trace:not(.is-shown) { display: grid; margin-top: 1rem; }
 	.trace--mistake, .fab-strip, .fab-side { display: none !important; }
 	/* plain blocks break across pages cleanly, grids do not */
-	.case, .case-body, .inn, .case-foot, .ladder, .rag, .rag-main, .race, .fab, .fab-body, .pose, .strata { display: block; }
-	.case > * + *, .case-body > * + *, .inn > * + *, .case-foot > * + *, .rag > * + *, .race > * + * { margin-top: 1rem; }
+	.case, .case-body, .inn, .ladder, .rag, .rag-main, .race, .fab, .fab-body, .pose, .strata { display: block; }
+	.case > * + *, .case-body > * + *, .inn > * + *, .rag > * + *, .race > * + * { margin-top: 1rem; }
 	.card-grid { grid-template-columns: 1fr 1fr; }
 	.case .sys, .pose { max-width: 34rem; break-inside: avoid; }
 	.stratum { grid-template-columns: 9rem 1fr; }

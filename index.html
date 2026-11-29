@@ -134,12 +134,12 @@
 
 			<article class="case" id="p-superdoc" aria-labelledby="case-superdoc">
 				<div class="case-intro">
-					<p class="kicker">Docs4D · piloted · described, not shown</p>
+					<p class="kicker">Docs4D · described, not shown <span class="badge">Piloted</span></p>
 					<h3 id="case-superdoc">SuperDoc, a clinical assistant patients could talk to</h3>
 					<p class="hook">Nothing reached the patient unchecked. Every answer passed rule-based checks first, and a spoken one was then cleared by an evaluation agent. A whole spoken turn took about 1.5 seconds, safety check included.</p>
 					<p class="how">Switch between Voice and Chat, or press Fail a check.</p>
 				</div>
-				<figure class="sys" data-sys="superdoc" data-say-b="A typed question went through the same gateway, with no speech services. Its answer passed the rule-based checks only.">
+				<figure class="case-visual sys" data-sys="superdoc" data-say-b="A typed question went through the same gateway, with no speech services. Its answer passed the rule-based checks only.">
 					<svg viewBox="0 0 480 330" data-m="0 0 320 384" role="img" aria-labelledby="sys1-title">
 						<title id="sys1-title">SuperDoc loop. Voice: Guardian app, gateway, speech to text, LangGraph agents with MCP tools, a validation layer with rule-based checks and then an evaluation agent, text to speech, back to the app, in about 1.5 seconds per spoken turn. Chat: the patient, the same gateway, the agents, rule-based checks, the patient. A draft that failed a check was flagged for clinician review.</title>
 						<text class="sys-metric sys-metric--turn d-only" x="240" y="24">about 1.5 s per spoken turn, safety check included</text>
@@ -176,10 +176,12 @@
 				</figure>
 				<div class="case-more">
 					<p>A patient-facing conversational clinical assistant for chat and real-time voice: LangGraph agents grounded in the ESC clinical guidelines through RAG, with citations, and MCP tool calls for the patient's details, latest vitals and recent measurements.</p>
-					<a class="film-btn" href="/assets/video/superdoc-film.mp4" data-film="superdoc">
-						<span class="film-btn-thumb" aria-hidden="true"><img src="/assets/img/superdoc-film-thumb.jpg" alt="" width="176" height="99" loading="lazy"></span>
-						<span class="film-btn-text">Watch the film<small>One patient's question, all the way through. 40&nbsp;s · silent</small></span>
-					</a>
+					<div class="case-action">
+						<a class="film-btn" href="/assets/video/superdoc-film.mp4" data-film="superdoc">
+							<span class="film-btn-thumb" aria-hidden="true"><img src="/assets/img/superdoc-film-thumb.jpg" alt="" width="176" height="99" loading="lazy"></span>
+							<span class="film-btn-text">Watch the film<small>One patient's question, all the way through. 40&nbsp;s · silent</small></span>
+						</a>
+					</div>
 					<details class="details">
 						<summary>How SuperDoc was built</summary>
 						<ul class="case-points">
@@ -193,18 +195,20 @@
 							<li>LangGraph</li><li>MCP</li><li>RAG</li><li>NVIDIA Parakeet</li><li>Qwen3-TTS</li><li>vLLM-Omni</li><li>Docker</li>
 						</ul>
 					</details>
-					<p class="twin">Related ideas in separate public code: <a href="#p-fhir">fhir-agent-bench</a> (tool calls), <a href="#p-voice">VoiceAgent</a> (a voice loop) and <a href="#p-cardio">CardioMetabolic-Agents</a> (specialist agents).</p>
+					<div class="case-links">
+						<p class="twin">Related ideas in separate public code: <a href="#p-fhir">fhir-agent-bench</a> (tool calls), <a href="#p-voice">VoiceAgent</a> (a voice loop) and <a href="#p-cardio">CardioMetabolic-Agents</a> (specialist agents).</p>
+					</div>
 				</div>
 			</article>
 
 			<article class="case" id="p-medscribe" aria-labelledby="case-medscribe">
 				<div class="case-intro">
-					<p class="kicker">Docs4D · piloted · described, not shown</p>
+					<p class="kicker">Docs4D · described, not shown <span class="badge">Piloted</span></p>
 					<h3 id="case-medscribe">MedScribe, live clinical transcription</h3>
 					<p class="hook">Moving from chunked faster-whisper to streaming NVIDIA Parakeet put text on the screen while the clinician was still speaking.</p>
 					<p class="how">Switch between Streaming and Chunked.</p>
 				</div>
-				<figure class="sys" data-sys="medscribe" data-say-b="Chunked, as with faster-whisper at the start: the audio waited for a chunk to fill, then a block of words arrived at once.">
+				<figure class="case-visual sys" data-sys="medscribe" data-say-b="Chunked, as with faster-whisper at the start: the audio waited for a chunk to fill, then a block of words arrived at once.">
 					<svg viewBox="0 0 480 280" data-m="0 0 320 404" role="img" aria-labelledby="sys3-title">
 						<title id="sys3-title">MedScribe: clinic audio fed two lanes inside one clinic's isolated space. While the clinician spoke, Parakeet streamed live text word by word; with chunked transcription, words arrived in blocks. After the conversation, a separate diarization module labelled the speakers and the transcript became a SOAP note.</title>
 						<rect class="sys-zone" x="4" y="30" width="472" height="244" rx="18" data-m="4,30,312,320"/>
@@ -256,11 +260,11 @@
 
 			<article class="case" id="p-docscan" aria-labelledby="case-docscan">
 				<div class="case-intro">
-					<p class="kicker">Docs4D · piloted · described, not shown</p>
+					<p class="kicker">Docs4D · described, not shown <span class="badge">Piloted</span></p>
 					<h3 id="case-docscan">DocScan, an OCR service for patient documents</h3>
 					<p class="hook">I started with DeepSeek-OCR 2 and moved to PaddleOCR-VL. It did better on public benchmarks and in our own tests on our documents.</p>
 				</div>
-				<figure class="sys sys--still">
+				<figure class="case-visual sys sys--still">
 					<svg viewBox="0 0 320 206" role="img" aria-labelledby="sys-docscan-title">
 						<title id="sys-docscan-title">Patients used DocScan to send documents to practitioners at their hospital organization. Its OCR model changed from DeepSeek-OCR 2 to PaddleOCR-VL, chosen on public benchmarks and our own tests.</title>
 						<path class="cv-line" d="M86,30 H108 M196,30 H212 M152,50 V82"/>
@@ -284,12 +288,12 @@
 
 			<article class="case" id="p-retrieval" aria-labelledby="case-rag">
 				<div class="case-intro">
-					<p class="kicker">Docs4D · described, not shown</p>
+					<p class="kicker">Docs4D <span class="badge">Described, not shown</span></p>
 					<h3 id="case-rag">A private LLM, with retrieval under a second</h3>
 					<p class="hook">Batching the cross-encoder reranker brought retrieval under one second.</p>
 					<p class="how">Turn Batched reranker off and watch the answering lane.</p>
 				</div>
-				<figure class="sys" data-sys="rag">
+				<figure class="case-visual sys" data-sys="rag">
 					<svg viewBox="0 0 480 270" data-m="0 0 320 400" role="img" aria-labelledby="sys2-title">
 						<title id="sys2-title">Retrieval pipeline in two lanes. Indexing, once: documents, parsing, hierarchical chunks into Qdrant. Answering, per question: Qdrant hybrid search, batched reranker, LoRA LLM on vLLM. Retrieval ran under one second.</title>
 						<text class="sys-row" x="7" y="26" data-m="16,16">Indexing, once</text>
@@ -333,7 +337,9 @@
 							<li>Qwen3-30B-A3B</li><li>LoRA</li><li>vLLM</li><li>NVIDIA GPUs</li><li>Qdrant</li><li>RAGAS</li><li>Langfuse</li><li>MLflow</li><li>Git LFS</li><li>Redis</li>
 						</ul>
 					</details>
-					<p class="twin">Related idea in separate public code: <a href="#p-rag">clinical-rag-eval</a> measures a related retrieval approach on PubMedQA.</p>
+					<div class="case-links">
+						<p class="twin">Related idea in separate public code: <a href="#p-rag">clinical-rag-eval</a> measures a related retrieval approach on PubMedQA.</p>
+					</div>
 				</div>
 			</article>
 
@@ -384,14 +390,13 @@
 
 			<article class="case case--wide" id="p-thesis" aria-labelledby="case-thesis">
 				<div class="case-intro">
-					<p class="kicker">M.Sc. thesis · ScaDS.AI, TU Dresden · code public</p>
+					<p class="kicker">M.Sc. thesis · ScaDS.AI, TU Dresden <span class="badge">Public code</span></p>
 					<h3 id="case-thesis">Diagnosis codes from a patient record, with a knowledge graph</h3>
 					<p class="hook">Handing the model 1-hop knowledge-graph paths only at test time made it worse. Training it to read them made it better: micro-F1 rose from 0.4585 to 0.5029 (+9.7%) on Llama-3.1-8B.</p>
+					<p class="how">Press Build it up, pick a backbone, or switch to rare codes.</p>
 				</div>
-				<div class="case-body case-body--two">
-					<div>
+				<div class="case-visual case-body case-body--two">
 					<div class="ladder" data-ladder>
-						<p class="how">Press Build it up, pick a backbone, or switch to rare codes.</p>
 						<div class="seg" role="group" aria-label="Backbone" hidden>
 							<button class="sys-btn" type="button" data-b="0" aria-pressed="false">Llama-3.2-1B</button>
 							<button class="sys-btn" type="button" data-b="1" aria-pressed="true">Llama-3.1-8B</button>
@@ -431,9 +436,42 @@
 							<p class="fine">Source: thesis report, chapter 5.</p>
 						</details>
 					</div>
+
+					<div class="paths" data-paths data-alpha="0.3">
+						<h4>Which paths get into the prompt</h4>
+						<p class="fine fine--ink">Illustrative: the findings are synthetic and the similarity values are invented. The relation weights, the formula and α = 0.3 are the thesis code's. The thesis kept the top 12 paths; four are shown here. At α = 0.3 an <i>isa</i> path still ranks first, and <i>may_cause</i> enters fourth. No MIMIC-IV records appear on this page.</p>
+						<div class="paths-controls" hidden>
+							<div class="seg" role="group" aria-label="Ranking">
+								<button class="sys-btn" type="button" data-rank="sim" aria-pressed="false">Similarity only</button>
+								<button class="sys-btn" type="button" data-rank="w" aria-pressed="true">Relation-weighted</button>
+							</div>
+							<label class="range">α <input type="range" min="0" max="1" step="0.05" value="0.3" data-alpha-in aria-label="Alpha, the weight of the relation type"><output>0.30</output></label>
+						</div>
+						<p class="path-key"><span>Path</span><span>similarity · weight · score</span></p>
+						<ol class="path-list">
+							<li class="is-in" data-rel="isa" data-w="0.5" data-sim="0.80"><span>Chest pain <i>isa</i> Pain</span><b>0.80 · 0.5 · 0.700</b></li>
+							<li class="is-in" data-rel="may_treat" data-w="2.5" data-sim="0.70"><span>Metformin <i>may_treat</i> Type 2 diabetes</span><b>0.70 · 2.5 · 0.660</b></li>
+							<li class="is-in" data-rel="measurement" data-w="1.5" data-sim="0.74"><span>Troponin <i>measurement</i> Myocardial infarction</span><b>0.74 · 1.5 · 0.652</b></li>
+							<li class="is-in is-cut" data-rel="may_cause" data-w="3.0" data-sim="0.62"><span>Chest pain <i>may_cause</i> Myocardial infarction</span><b>0.62 · 3.0 · 0.496</b></li>
+							<li data-rel="isa" data-w="0.5" data-sim="0.72"><span>Type 2 diabetes <i>isa</i> Diabetes</span><b>0.72 · 0.5 · 0.476</b></li>
+							<li data-rel="finding_site" data-w="2.5" data-sim="0.58"><span>Chest pain <i>finding_site</i> Thoracic structure</span><b>0.58 · 2.5 · 0.324</b></li>
+							<li data-rel="associated_with" data-w="2.0" data-sim="0.55"><span>Type 2 diabetes <i>associated_with</i> Hypertension</span><b>0.55 · 2.0 · 0.180</b></li>
+							<li data-rel="temporal" data-w="0.7" data-sim="0.60"><span>Chest pain <i>temporal</i> Acute onset</span><b>0.60 · 0.7 · 0.164</b></li>
+						</ol>
+						<p class="paths-say" aria-live="polite">Compared with similarity alone, in: Chest pain may_cause Myocardial infarction. Out: Type 2 diabetes isa Diabetes.</p>
+						<details class="details">
+							<summary>How the score works</summary>
+							<p class="paths-formula">score = (1 − α) × similarity + α × relation weight. Both are min-max normalised over the candidate paths first. Synthetic findings: chest pain, a raised troponin, type 2 diabetes on metformin.</p>
+						</details>
+					</div>
+				</div>
+				<div class="case-more">
 					<ul class="case-points">
 						<li>Rare codes gained more in relative terms. On Llama-3.1-8B, the best variant for each took Tail-50 micro-F1 from 0.1250 to 0.1820 (+46%), against +9.7% over all codes.</li>
 					</ul>
+					<div class="case-action">
+						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/MasterThesis">Read the code on GitHub <span aria-hidden="true">↗</span></a>
+					</div>
 					<details class="details">
 						<summary>The pipeline, and how it was trained</summary>
 						<figure class="sys sys--mini" data-sys="thesis">
@@ -470,49 +508,19 @@
 						</ul>
 						<ul class="tags" aria-label="Stack"><li>Llama 3.1</li><li>Hugging Face PEFT</li><li>UMLS</li><li>SapBERT</li><li>FAISS</li><li>PyTorch DDP</li></ul>
 					</details>
-					<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/MasterThesis">Read the code on GitHub <span aria-hidden="true">↗</span></a>
-					</div>
-
-					<div class="paths" data-paths data-alpha="0.3">
-						<h4>Which paths get into the prompt</h4>
-						<p class="fine fine--ink">Illustrative: the findings are synthetic and the similarity values are invented. The relation weights, the formula and α = 0.3 are the thesis code's. The thesis kept the top 12 paths; four are shown here. At α = 0.3 an <i>isa</i> path still ranks first, and <i>may_cause</i> enters fourth. No MIMIC-IV records appear on this page.</p>
-						<div class="paths-controls" hidden>
-							<div class="seg" role="group" aria-label="Ranking">
-								<button class="sys-btn" type="button" data-rank="sim" aria-pressed="false">Similarity only</button>
-								<button class="sys-btn" type="button" data-rank="w" aria-pressed="true">Relation-weighted</button>
-							</div>
-							<label class="range">α <input type="range" min="0" max="1" step="0.05" value="0.3" data-alpha-in aria-label="Alpha, the weight of the relation type"><output>0.30</output></label>
-						</div>
-						<p class="path-key"><span>Path</span><span>similarity · weight · score</span></p>
-						<ol class="path-list">
-							<li class="is-in" data-rel="isa" data-w="0.5" data-sim="0.80"><span>Chest pain <i>isa</i> Pain</span><b>0.80 · 0.5 · 0.700</b></li>
-							<li class="is-in" data-rel="may_treat" data-w="2.5" data-sim="0.70"><span>Metformin <i>may_treat</i> Type 2 diabetes</span><b>0.70 · 2.5 · 0.660</b></li>
-							<li class="is-in" data-rel="measurement" data-w="1.5" data-sim="0.74"><span>Troponin <i>measurement</i> Myocardial infarction</span><b>0.74 · 1.5 · 0.652</b></li>
-							<li class="is-in is-cut" data-rel="may_cause" data-w="3.0" data-sim="0.62"><span>Chest pain <i>may_cause</i> Myocardial infarction</span><b>0.62 · 3.0 · 0.496</b></li>
-							<li data-rel="isa" data-w="0.5" data-sim="0.72"><span>Type 2 diabetes <i>isa</i> Diabetes</span><b>0.72 · 0.5 · 0.476</b></li>
-							<li data-rel="finding_site" data-w="2.5" data-sim="0.58"><span>Chest pain <i>finding_site</i> Thoracic structure</span><b>0.58 · 2.5 · 0.324</b></li>
-							<li data-rel="associated_with" data-w="2.0" data-sim="0.55"><span>Type 2 diabetes <i>associated_with</i> Hypertension</span><b>0.55 · 2.0 · 0.180</b></li>
-							<li data-rel="temporal" data-w="0.7" data-sim="0.60"><span>Chest pain <i>temporal</i> Acute onset</span><b>0.60 · 0.7 · 0.164</b></li>
-						</ol>
-						<p class="paths-say" aria-live="polite">Compared with similarity alone, in: Chest pain may_cause Myocardial infarction. Out: Type 2 diabetes isa Diabetes.</p>
-						<details class="details">
-							<summary>How the score works</summary>
-							<p class="paths-formula">score = (1 − α) × similarity + α × relation weight. Both are min-max normalised over the candidate paths first. Synthetic findings: chest pain, a raised troponin, type 2 diabetes on metformin.</p>
-						</details>
-					</div>
 				</div>
 			</article>
 
 			<article class="case case--wide" id="p-inn" aria-labelledby="case-inn">
 				<div class="case-intro">
-					<p class="kicker">Research project · Chair of Computer Graphics and Visualization, TU Dresden, 2024 · code public</p>
+					<p class="kicker">Research project · Chair of Computer Graphics and Visualization, TU Dresden, 2024 <span class="badge">Public code</span></p>
 					<h3 id="case-inn">Locating bubble regions in a model electrolyzer, with 10 of 100 sensors</h3>
 					<p class="hook">Ninety of 100 sensors could go for a 1.5% rise in loss with k-means, and the bubble region stayed visible. The best of five random layouts did slightly better (0.8389 against 0.8405). Neither result shows that the other 90 sensors were redundant. In the example, the map also lost detail.</p>
+					<p class="how">Pick a dot to see its loss, and its sensors and map where there are any.</p>
 				</div>
-				<div class="case-body">
+				<div class="case-visual case-body">
 					<div class="inn" data-inn>
 						<div class="inn-left">
-							<p class="how">Pick a dot to see its loss, and its sensors and map where there are any.</p>
 							<div class="inn-plot" tabindex="0" role="group" aria-label="Loss against number of sensors. Use the arrow keys to move between layouts." hidden></div>
 							<div class="inn-nav" hidden>
 								<button class="sys-btn" type="button" data-step="-1">Previous</button>
@@ -553,7 +561,12 @@
 						</details>
 					</div>
 				</div>
-				<div class="case-foot">
+				<div class="case-more">
+					<p class="case-line">A simulated model of a hydrogen electrolyzer: 10,000 configurations, each mapping 100 sensor values to 510 conductivity values. The invertible network was built in FrEIA and tuned with Optuna.</p>
+					<p class="fine fine--ink">The k-means selection step is not in the public repo.</p>
+					<div class="case-action">
+						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/INN-Sensor-Reduction">Read the code on GitHub <span aria-hidden="true">↗</span></a>
+					</div>
 					<details class="details">
 						<summary>How the network handles missing information</summary>
 						<figure class="sys sys--mini" data-sys="inn">
@@ -573,11 +586,6 @@
 						<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">The architecture is invertible. This project trained and tested field → conductivity only.</span></figcaption>
 					</figure>
 					</details>
-					<div>
-						<p class="case-line">A simulated model of a hydrogen electrolyzer: 10,000 configurations, each mapping 100 sensor values to 510 conductivity values. The invertible network was built in FrEIA and tuned with Optuna.</p>
-						<p class="fine fine--ink">The k-means selection step is not in the public repo.</p>
-						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/INN-Sensor-Reduction">Read the code on GitHub <span aria-hidden="true">↗</span></a>
-					</div>
 				</div>
 			</article>
 
@@ -614,13 +622,13 @@
 
 			<article class="case case--wide" id="p-voice" aria-labelledby="case-voice">
 				<div class="case-intro">
-					<p class="kicker">Open source · personal project · run it</p>
+					<p class="kicker">Open source · personal project <span class="badge">Public code</span></p>
 					<h3 id="case-voice">VoiceAgent, a speech-to-speech agent with the speech models on one laptop</h3>
 					<p class="hook">At about 3x realtime, a 14-second clip still means about 4.4 seconds of silence on the CPU, because it arrives as one chunk. With autocast, the laptop GPU takes 0.38 seconds.</p>
+					<p class="how">Press Speak and see which lane makes a sound first, or drag the time bar.</p>
 				</div>
-				<div class="case-body">
+				<div class="case-visual case-body">
 					<div class="race" data-race data-cold="1.3">
-						<p class="how">Press Speak and see which lane makes a sound first, or drag the time bar.</p>
 						<div class="race-controls" hidden>
 							<button class="sys-btn sys-btn--go" type="button" data-speak>Speak</button>
 							<button class="sys-btn" type="button" data-cold aria-pressed="false">Cold start</button>
@@ -645,12 +653,11 @@
 						<p class="fine">Shorter text means less waiting. For 44 characters, the CPU took 1.26 s with 4 threads and 2.28 s with 16 (1 run each). No sound is played. Speech-recognition and language-model times are not shown: the repo does not hold them yet.</p>
 					</div>
 				</div>
-				<div class="case-foot">
-					<div>
-						<p class="fine fine--ink">Speech pipeline: Hugging Face speech-to-speech v1.0.0 (vendored, Apache-2.0, with small local patches). Mine: the HUD, the desktop bridge and the benchmark.</p>
-						<p class="fine fine--ink">The optional wake word uses the browser's online speech service, and some HUD tools call web services.</p>
-						<p class="fine">Pending: one real turn's timings and a short recording of the HUD.</p>
-						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's voice loop</a>. This is separate personal code.</p>
+				<div class="case-more">
+					<p class="fine fine--ink">Speech pipeline: Hugging Face speech-to-speech v1.0.0 (vendored, Apache-2.0, with small local patches). Mine: the HUD, the desktop bridge and the benchmark.</p>
+					<p class="fine fine--ink">The optional wake word uses the browser's online speech service, and some HUD tools call web services.</p>
+					<p class="fine">Pending: one real turn's timings and a short recording of the HUD.</p>
+					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/VoiceAgent">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 					</div>
 					<details class="details">
@@ -682,18 +689,21 @@
 							<li>Peak VRAM about 0.9 GB with autocast, about 1.1 GB in fp32.</li>
 						</ul>
 					</details>
+					<div class="case-links">
+						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's voice loop</a>. This is separate personal code.</p>
+					</div>
 				</div>
 			</article>
 
 			<article class="case case--wide" id="p-rag" aria-labelledby="case-ragbench">
 				<div class="case-intro">
-					<p class="kicker">Open source · personal project · run it</p>
+					<p class="kicker">Open source · personal project <span class="badge">Public code</span></p>
 					<h3 id="case-ragbench">clinical-rag-eval: which retrieval finds the right abstract</h3>
 					<p class="hook">A general-purpose reranker on chunks dropped Recall@1 to 0.660, below plain BM25 at 0.793. At rank 1, scoring whole abstracts beat chunks for every reranker, and was faster: MedCPT reached 0.892 at 182 ms p95.</p>
+					<p class="how">Switch k, flip chunks to whole abstracts, or pick a mark.</p>
 				</div>
-				<div class="case-body">
+				<div class="case-visual case-body">
 					<div class="rag" data-rag-chart>
-						<p class="how">Switch k, flip chunks to whole abstracts, or pick a mark.</p>
 						<div class="rag-controls" hidden>
 							<div class="seg" role="group" aria-label="Recall at k">
 								<button class="sys-btn" type="button" data-k="1" aria-pressed="true">Recall@1</button>
@@ -748,7 +758,10 @@
 						</details>
 					</div>
 				</div>
-				<div class="case-foot">
+				<div class="case-more">
+					<div class="case-action">
+						<a class="link-arrow" href="https://arjun-sivasankar.github.io/clinical-rag-eval/">See the results page <span aria-hidden="true">↗</span></a>
+					</div>
 					<details class="details">
 						<summary>How it was measured</summary>
 						<ul class="case-points">
@@ -757,23 +770,22 @@
 							<li>Paired significance tests with Holm correction, and latency per stage for every pipeline. The stage times in the panel are medians.</li>
 						</ul>
 					</details>
-					<div>
+					<div class="case-links">
 						<p class="twin">A related idea at Docs4D: <a href="#p-retrieval">the private retrieval</a>. This is separate personal code.</p>
-						<p class="card-links"><a href="https://arjun-sivasankar.github.io/clinical-rag-eval/">Results page</a> <a href="https://github.com/Arjun-Sivasankar/clinical-rag-eval">Code</a> <a href="https://github.com/Arjun-Sivasankar/clinical-rag-eval/releases">Releases v0.1.0, v0.2.0</a></p>
+						<p class="card-links"><a href="https://github.com/Arjun-Sivasankar/clinical-rag-eval">Code</a> <a href="https://github.com/Arjun-Sivasankar/clinical-rag-eval/releases">Releases v0.1.0, v0.2.0</a></p>
 					</div>
 				</div>
 			</article>
 
 			<article class="case case--wide" id="p-fhir" aria-labelledby="case-fhir">
 				<div class="case-intro">
-					<p class="kicker">Open source · personal project · run it</p>
+					<p class="kicker">Open source · personal project <span class="badge">Public code</span></p>
 					<h3 id="case-fhir">fhir-agent-bench: a read-only MCP server, and a benchmark for the agent that uses it</h3>
 					<p class="hook">Eight of the 41 questions exist to check that the agent refuses. Refuse after one needless lookup, and three of the four scores are zero. The server has no write tools, and it logs rejected calls too.</p>
+					<p class="how">It opens on a mistake. See the correct run, or pick a question and press Next.</p>
 				</div>
-				<div class="case-body">
-					<p class="fine fine--ink">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
+				<div class="case-visual case-body">
 					<div class="fab" data-fab>
-						<p class="how">It opens on a mistake. See the correct run, or pick a question and press Next.</p>
 						<div class="fab-controls" hidden>
 							<div class="seg seg--scroll" role="group" aria-label="Question">
 								<button class="sys-btn" type="button" data-q="q001" aria-pressed="false">Last 3 HbA1c</button>
@@ -881,7 +893,12 @@
 						</div>
 					</div>
 				</div>
-				<div class="case-foot">
+				<div class="case-more">
+					<p class="fine fine--ink">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
+					<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
+					<div class="case-action">
+						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/fhir-agent-bench">Read the code on GitHub <span aria-hidden="true">↗</span></a>
+					</div>
 					<details class="details">
 						<summary>The tools and the questions</summary>
 						<ul class="case-points">
@@ -889,10 +906,9 @@
 							<li>41 questions: 21 lookups, 9 filtered, 3 multi-step and 8 that must be refused. The agent ends with a structured answer, so it cannot pass by listing every value or hedging.</li>
 						</ul>
 					</details>
-					<div>
-						<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
+					<div class="case-links">
 						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's MCP tool calls</a>. This is separate personal code.</p>
-						<p class="card-links"><a href="https://github.com/Arjun-Sivasankar/fhir-agent-bench">Code</a> <a href="https://github.com/Arjun-Sivasankar/fhir-agent-bench/releases">Releases v0.1.0 to v0.3.0</a></p>
+						<p class="card-links"><a href="https://github.com/Arjun-Sivasankar/fhir-agent-bench/releases">Releases v0.1.0 to v0.3.0</a></p>
 					</div>
 				</div>
 			</article>
@@ -930,12 +946,12 @@
 
 			<article class="case" id="p-fitness" aria-labelledby="case-fitness">
 				<div class="case-intro">
-					<p class="kicker">Personal project · code public</p>
+					<p class="kicker">Personal project <span class="badge">Public code</span></p>
 					<h3 id="case-fitness">An AI fitness coach that counts repetitions from a video</h3>
 					<p class="hook">A repetition is a tiny state machine over one angle: a push-up counts only when the elbow goes from above 150° to below 90°. Stop at 100° and nothing counts.</p>
 					<p class="how" data-still="Drag the slider or the moving joint, or press Next pose.">Drag the slider or the moving joint, or press Auto demo.</p>
 				</div>
-				<figure class="pose" data-pose data-thresholds='{"pushup":{"up":150,"down":90},"squat":{"up":165,"down":90},"plank":{"straight":160,"tolerance":15}}'>
+				<figure class="case-visual pose" data-pose data-thresholds='{"pushup":{"up":150,"down":90},"squat":{"up":165,"down":90},"plank":{"straight":160,"tolerance":15}}'>
 					<div class="seg" role="group" aria-label="Exercise" hidden>
 						<button class="sys-btn" type="button" data-ex="pushup" aria-pressed="true">Push-up</button>
 						<button class="sys-btn" type="button" data-ex="squat" aria-pressed="false">Squat</button>
@@ -952,6 +968,9 @@
 				</figure>
 				<div class="case-more">
 					<p>A Streamlit app: MediaPipe Pose on an uploaded video, joint angles, repetition counting, live form cues and a session report. It runs on the CPU, and the video never leaves the machine.</p>
+					<div class="case-action">
+						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/AI-Enabled-Fitness-App">Read the code on GitHub <span aria-hidden="true">↗</span></a>
+					</div>
 					<details class="details">
 						<summary>The rules it follows</summary>
 						<dl class="pose-rules">
@@ -964,7 +983,6 @@
 							<li>Fixed thresholds, 2D angles: a side view works best.</li>
 						</ul>
 					</details>
-					<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/AI-Enabled-Fitness-App">Read the code on GitHub <span aria-hidden="true">↗</span></a>
 				</div>
 			</article>
 
