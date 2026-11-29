@@ -758,7 +758,7 @@
 				<div class="case-more">
 					<div class="case-limits">
 						<h4>Scope and limits</h4>
-						<p class="fine">Retrieval and reranking are measured. Generation, RAGAS and the LLM judge are not done yet.</p>
+						<p class="fine">Retrieval, reranking and query rewriting are measured, and so are the answers to all 1,000 questions. RAGAS covers 30 questions per pipeline. The LLM judge check is not done yet.</p>
 						<p class="fine">PubMedQA questions come from article titles, so BM25 is a strong baseline. MedCPT was trained on PubMed search logs, so it may have seen these articles.</p>
 					</div>
 					<div class="case-action">
@@ -789,6 +789,12 @@
 							<li>1,000 PubMedQA questions over 62,249 abstracts in 207,664 chunks, one query at a time on a laptop GPU (RTX 5060, 8 GB).</li>
 							<li>BM25, dense, two hybrid fusions (RRF and DBSF) in Qdrant, and three cross-encoder rerankers, which re-score the hybrid DBSF candidates.</li>
 							<li>Paired significance tests with Holm correction, and latency per stage for every pipeline. The stage times in the panel are medians.</li>
+						</ul>
+						<h4>On a Mac mini (M4, 16 GB), separate from the laptop results</h4>
+						<ul class="case-points">
+							<li>Rewriting the query first made retrieval worse: Recall@1 fell from 0.891 to 0.866 (−2.5 points, 95% CI −3.9 to −1.1). The rewriting run may not reproduce exactly.</li>
+							<li>Qwen3-1.7B (bf16, MLX) answered all 1,000 questions: accuracy 0.400, macro-F1 0.350. Always answering “yes” scores 0.552 and 0.237.</li>
+							<li>RAGAS ran on the first 30 questions for each pipeline. Its evaluator (Qwen3-4B, 4-bit) hasn't been checked against experts, and the scores don't show a clear winner.</li>
 						</ul>
 					</details>
 					<div class="case-links">
@@ -917,7 +923,7 @@
 				<div class="case-more">
 					<div class="case-limits">
 						<h4>Scope and limits</h4>
-						<p class="fine">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. Model scores are pending: the comparison of open-weight and API models is milestone M4.</p>
+						<p class="fine">Synthetic patients. No real patient data. The correct runs are the benchmark's own gold traces. One model has been run, with its result in Details. The comparison of open-weight and API models is not done yet.</p>
 					</div>
 					<div class="case-action">
 						<a class="link-arrow" href="https://github.com/Arjun-Sivasankar/fhir-agent-bench">Read the code on GitHub <span aria-hidden="true">↗</span></a>
@@ -928,8 +934,10 @@
 						<ul class="case-points">
 							<li>Six read-only tools: search_patients, get_patient, get_observations, get_medications, get_conditions and get_allergies. Every argument is validated. The audit log is fail-closed: if the line cannot be written, the call returns no data.</li>
 							<li>41 questions: 21 lookups, 9 filtered, 3 multi-step and 8 that must be refused. The agent ends with a structured answer, so it cannot pass by listing every value or hedging.</li>
+							<li>The replay uses the 41 test questions. The model run used a separate 50 on Synthea's synthetic patients, served by HAPI FHIR: 14 lookup, 14 filtered, 14 multi-step and 8 that must be refused.</li>
+							<li>Qwen3-1.7B (4-bit, MLX, Mac mini M4, 16 GB) got 8% of answers right, with a tool score of 0.24 and an argument score of 0.29. 32 of its 50 final replies were in the wrong format. None of the 8 refusal questions counted as refused: a reply in the wrong format never counts as a refusal, even if it says it refuses.</li>
 						</ul>
-						<p class="fine">Pending: HAPI FHIR with Synthea patients, the model comparison, the results table and a demo (milestones M4 and M5).</p>
+						<p class="fine">Pending: the model comparison and the results page.</p>
 					</details>
 					<div class="case-links">
 						<p class="twin">A related idea at Docs4D: <a href="#p-superdoc">SuperDoc's MCP tool calls</a>. This is separate personal code.</p>
