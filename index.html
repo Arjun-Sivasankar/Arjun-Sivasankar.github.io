@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=22">
+<link rel="stylesheet" href="/assets/css/site.css?v=23">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -178,7 +178,7 @@
 					<p>A patient-facing conversational clinical assistant for chat and real-time voice: LangGraph agents grounded in the ESC clinical guidelines through RAG, with citations, and MCP tool calls for the patient's details, latest vitals and recent measurements.</p>
 					<a class="film-btn" href="/assets/video/superdoc-film.mp4" data-film="superdoc">
 						<span class="film-btn-thumb" aria-hidden="true"><img src="/assets/img/superdoc-film-thumb.jpg" alt="" width="176" height="99" loading="lazy"></span>
-						<span class="film-btn-text">Watch the film<small>One patient's question, all the way through. 40&nbsp;s</small></span>
+						<span class="film-btn-text">Watch the film<small>One patient's question, all the way through. 40&nbsp;s · silent</small></span>
 					</a>
 					<details class="details">
 						<summary>How SuperDoc was built</summary>
@@ -1128,13 +1128,17 @@
 </main>
 
 <dialog class="film" id="film-superdoc" aria-label="SuperDoc film" aria-describedby="film-desc">
+	<div class="film-bar">
+		<p class="film-meta">40&nbsp;s · silent</p>
+		<button class="film-full" type="button">Full screen</button>
+		<button class="film-close" type="button" aria-label="Close the film">Close</button>
+	</div>
 	<div class="film-frame">
 		<video controls playsinline preload="none" data-poster="/assets/img/superdoc-film-poster.jpg">
 			<source src="/assets/video/superdoc-film.mp4" type="video/mp4">
 		</video>
 		<p class="film-note" id="film-desc">The film follows one illustrative question. An older patient asks the Guardian app about a high blood-pressure reading. Her speech is transcribed, a fine-tuned model drafts an answer from the ESC guidelines, rule-based checks and an evaluation agent clear it, and the answer is spoken back with local text to speech, with its guideline source shown. No real patient data is used. SuperDoc was developed at Docs4D.</p>
 	</div>
-	<button class="film-close" type="button" aria-label="Close the film">Close</button>
 </dialog>
 
 <footer class="foot">

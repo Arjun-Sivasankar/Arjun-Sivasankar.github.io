@@ -1207,6 +1207,52 @@
 		layoutThread();
 	}
 
+	/* ------------------------------------------------------------ windows the Back button closes
+	   Opening adds one same-page history entry, and every way of closing goes back through it. */
+
+	function overlayOf() { return (history.state && history.state.overlay) || ''; }
+	function clearOverlay() {
+		var state = {};
+		Object.keys(history.state).forEach(function (key) { if (key !== 'overlay') { state[key] = history.state[key]; } });
+		history.replaceState(Object.keys(state).length ? state : null, '');
+	}
+
+	function withBack(dialog, show, hide) {
+		var id = dialog.id;
+		var active = false;
+		var leaving = false; /* so a second press can't go back twice */
+
+		function open() {
+			if (active) { return; }
+			active = true;
+			history.pushState({ overlay: id }, '');
+			show();
+		}
+		function close() {
+			if (!active || leaving) { return; }
+			leaving = true;
+			history.back();
+		}
+
+		window.addEventListener('popstate', function () {
+			if (active && overlayOf() !== id) {
+				active = false;
+				leaving = false;
+				hide();
+			} else if (!active && overlayOf() === id) {
+				clearOverlay(); /* Forward never opens it */
+			}
+		});
+		dialog.addEventListener('cancel', function (event) { event.preventDefault(); close(); });
+		dialog.addEventListener('close', close); /* the browser may close it without asking */
+
+		/* a reload with it open: the entry stays, but nothing is open */
+		if (overlayOf() === id) { clearOverlay(); }
+
+		return { open: open, close: close };
+	}
+	window.__withBack = withBack;
+
 	/* ------------------------------------------------------------ films */
 
 	/* without the script the link plays the mp4; the poster loads only on interest */
@@ -1215,8 +1261,11 @@
 		if (!dialog || typeof dialog.showModal !== 'function') { return; }
 		var film = dialog.querySelector('video');
 		var close = dialog.querySelector('.film-close');
+		var full = dialog.querySelector('.film-full');
 		var thumb = filmButton.querySelector('.film-btn-thumb');
 		var morph = !reduced && !!document.startViewTransition && !!thumb && !!film;
+		var run = 0;        /* only the newest transition may finish its work */
+		var opening = null; /* the opening transition, while it runs */
 
 		function poster() {
 			var src = film && film.getAttribute('data-poster');
@@ -1225,47 +1274,80 @@
 		filmButton.addEventListener('pointerenter', poster);
 		filmButton.addEventListener('focus', poster);
 
+		function clearNames() {
+			thumb.style.viewTransitionName = '';
+			film.style.viewTransitionName = '';
+		}
+
 		/* with view transitions the thumbnail grows into the player and shrinks back */
-		function open(event) {
-			if (event) { event.preventDefault(); }
+		function show() {
+			var mine = ++run;
 			poster();
 			if (!morph) { dialog.showModal(); syncAll(); play(film); return; }
 			thumb.style.viewTransitionName = 'film';
-			var vt = document.startViewTransition(function () {
+			var vt = opening = document.startViewTransition(function () {
+				if (mine !== run) { return; } /* closed before it could open */
 				thumb.style.viewTransitionName = '';
 				dialog.showModal();
 				film.style.viewTransitionName = 'film';
 				syncAll();
 			});
-			vt.finished.then(function () { film.style.viewTransitionName = ''; play(film); });
+			vt.ready.catch(function () {}); /* rejects when it's skipped */
+			vt.finished.then(function () {
+				if (mine !== run) { return; }
+				opening = null;
+				film.style.viewTransitionName = '';
+				play(film);
+			});
 		}
 
-		function shut() {
-			if (!dialog.open) { return; }
-			if (!morph) { dialog.close(); return; }
+		function hide() {
+			var mine = ++run;
+			if (opening || !morph || !dialog.open) {
+				if (opening) { opening.skipTransition(); opening = null; }
+				if (morph) { clearNames(); }
+				if (dialog.open) { dialog.close(); } else { closed(); }
+				return;
+			}
 			film.pause();
 			film.style.viewTransitionName = 'film';
 			var vt = document.startViewTransition(function () {
+				if (mine !== run) { return; }
 				film.style.viewTransitionName = '';
 				dialog.close();
 				thumb.style.viewTransitionName = 'film';
 			});
-			vt.finished.then(function () { thumb.style.viewTransitionName = ''; });
+			vt.ready.catch(function () {});
+			vt.finished.then(function () { if (mine === run) { thumb.style.viewTransitionName = ''; } });
 		}
 
-		filmButton.addEventListener('click', open);
-		if (close) { close.addEventListener('click', shut); }
-		dialog.addEventListener('click', function (event) {
-			if (event.target === dialog) { shut(); }
-		});
-		dialog.addEventListener('cancel', function (event) {
-			if (morph) { event.preventDefault(); shut(); }
-		});
-		dialog.addEventListener('close', function () {
+		function closed() {
 			if (film) { film.pause(); }
-			filmButton.focus();
+			filmButton.focus({ preventScroll: true });
 			syncAll();
+		}
+
+		var win = withBack(dialog, show, hide);
+		filmButton.addEventListener('click', function (event) { event.preventDefault(); win.open(); });
+		if (close) { close.addEventListener('click', win.close); }
+		dialog.addEventListener('click', function (event) {
+			if (event.target === dialog) { win.close(); }
 		});
+		dialog.addEventListener('close', closed);
+
+		/* older iPhones only have the second call; if both fail, the film plays on in the window */
+		if (full && film) {
+			full.addEventListener('click', function () {
+				try {
+					if (film.requestFullscreen) {
+						var attempt = film.requestFullscreen();
+						if (attempt && attempt.catch) { attempt.catch(function () {}); }
+					} else if (film.webkitEnterFullscreen) {
+						film.webkitEnterFullscreen();
+					}
+				} catch (error) {}
+			});
+		}
 	});
 
 	/* ------------------------------------------------------------ year */
