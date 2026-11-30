@@ -137,42 +137,64 @@
 					<p class="kicker">Docs4D · described, not shown <span class="badge">Piloted</span></p>
 					<h3 id="case-superdoc">SuperDoc, a clinical assistant patients could talk to</h3>
 					<p class="hook">Nothing reached the patient unchecked. Every answer passed rule-based checks first, and a spoken one was then cleared by an evaluation agent. A whole spoken turn took about 1.5 seconds, safety check included.</p>
-					<p class="how">Switch between Voice and Chat, or press Fail a check.</p>
+					<p class="how">Press Next to follow a question. Switch between Voice and Chat, or press Fail a check.</p>
 				</div>
-				<figure class="case-visual sys" data-sys="superdoc" data-say-b="A typed question went through the same gateway, with no speech services. Its answer passed the rule-based checks only.">
-					<svg viewBox="0 0 480 330" data-m="0 0 320 384" role="img" aria-labelledby="sys1-title">
-						<title id="sys1-title">SuperDoc loop. Voice: Guardian app, gateway, speech to text, LangGraph agents with MCP tools, a validation layer with rule-based checks and then an evaluation agent, text to speech, back to the app, in about 1.5 seconds per spoken turn. Chat: the patient, the same gateway, the agents, rule-based checks, the patient. A draft that failed a check was flagged for clinician review.</title>
-						<text class="sys-metric sys-metric--turn d-only" x="240" y="24">about 1.5 s per spoken turn, safety check included</text>
-						<text class="sys-metric sys-metric--turn m-only" x="160" y="376" style="text-anchor:middle">about 1.5 s per spoken turn, check included</text>
-						<path class="sys-link" d="M405,252 V280" data-m="M236,252 V276"/>
-						<g class="tool" aria-hidden="true" data-m="181,276"><rect x="350" y="280" width="110" height="34" rx="10"/><text x="405" y="302">MCP tools</text></g>
-						<path class="sys-path sys-path--alt" data-alt="review" d="M196,252 C196,268 150,266 150,282" data-m="M84,252 V276"/>
-						<g class="tool tool--review" aria-hidden="true" data-m="22,276"><rect x="30" y="282" width="124" height="34" rx="10"/><text x="92" y="304">Clinician review</text></g>
-						<text class="sys-row sys-row--mid" x="240" y="284" data-m="160,334" data-b="rule-based checks">rule-based checks,</text>
-						<text class="sys-row sys-row--mid" x="240" y="301" data-m="160,350" data-b=" ">then evaluation agent</text>
-						<path class="sys-path sys-path--a" d="M75,70 H405 V230 H75 Z" data-m="M84,70 H236 V230 H84 Z"/>
-						<path class="sys-path sys-path--b" d="M75,70 H272 C300,130 405,130 405,230 H208 C180,170 75,170 75,70 Z" data-m="M84,70 H236 C345,80 345,220 236,230 H84 C-25,220 -25,80 84,70 Z"/>
-						<text class="sys-note" x="240" y="146" data-m="160,16">Piloted on-premise at the hospital,</text>
-						<text class="sys-note" x="240" y="164" data-m="160,32">so patient data never left it</text>
-						<g class="node node--app" data-path="0" data-m="16,48" data-say="The patient spoke in the Guardian app." data-say-b="The patient typed a question."><rect x="7" y="48" width="136" height="44" rx="12"/><text x="75" y="75" data-b="Patient chat">Guardian app</text></g>
-						<g class="node node--gw" data-path="0" data-m="168,48" data-say="The gateway routed the audio to the voice services." data-say-b="Chat went through the same gateway."><rect x="172" y="48" width="136" height="44" rx="12"/><text x="240" y="75">Gateway</text></g>
-						<g class="node node--voice" data-path="0" data-m="168,128" data-say="Parakeet transcribed it as it streamed, with Whisper as the fallback."><rect x="337" y="48" width="136" height="44" rx="12"/><text x="405" y="75">Speech to text</text></g>
-						<g class="node node--agents" data-path="0" data-m="168,208" data-say="LangGraph agents drafted the answer from the ESC guidelines through RAG, calling MCP tools for the patient's details and vitals."><rect x="337" y="208" width="136" height="44" rx="12"/><text x="405" y="235">LangGraph agents</text></g>
-						<g class="node node--guard" data-path="0" data-m="16,208" data-say="Rule-based checks ran first, then an evaluation agent cleared the spoken answer before the patient heard it." data-say-b="The rule-based checks cleared the answer before the patient saw it."><rect x="172" y="208" width="136" height="44" rx="12"/><text x="240" y="235">Validation layer</text></g>
-						<g class="node node--voice" data-path="0" data-m="16,128" data-say="Qwen3-TTS spoke the answer, with CosyVoice 2 as the fallback."><rect x="7" y="208" width="136" height="44" rx="12"/><text x="75" y="235">Text to speech</text></g>
-						<circle class="packet-glow" data-path="0" r="13"/>
-						<circle class="packet" data-path="0" data-dur="7" r="5"/>
-						<circle class="packet-glow" data-path="1" r="13"/>
-						<circle class="packet" data-path="1" data-dur="5" r="5"/>
-					</svg>
-					<div class="sys-controls" hidden>
-						<button class="sys-btn" type="button" data-act="voice" aria-pressed="true">Voice</button>
-						<button class="sys-btn" type="button" data-act="chat" aria-pressed="false">Chat</button>
-						<button class="sys-btn" type="button" data-act="fail" aria-pressed="false">Fail a check</button>
-						<button class="sys-btn" type="button" data-act="pause" aria-pressed="false">Pause</button>
-						<button class="sys-btn" type="button" data-act="step">Next stage</button>
+				<figure class="case-visual scene" data-scene="superdoc" aria-label="SuperDoc, step by step">
+					<div class="scene-controls" hidden>
+						<button class="sys-btn" type="button" data-mode="voice" aria-pressed="true">Voice</button>
+						<button class="sys-btn" type="button" data-mode="chat" aria-pressed="false">Chat</button>
+						<button class="sys-btn" type="button" data-fail aria-pressed="false">Fail a check</button>
 					</div>
-					<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">A spoken question travelled the full loop and came back as speech.</span></figcaption>
+					<!-- data-when: a part shows only when every word in it matches the chosen state -->
+					<ol class="scene-steps">
+						<li class="step" data-step="0">
+							<span class="step-n">Step 1</span>
+							<div class="voice" aria-hidden="true" data-when="voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+							<div class="bars bars--said" aria-hidden="true" data-when="chat" hidden><i></i><i></i><i></i></div>
+							<h4 data-when="voice">The patient spoke in the Guardian app.</h4>
+							<p data-when="voice">Parakeet streaming speech to text, with Whisper as the fallback.</p>
+							<h4 data-when="chat" hidden>The patient typed a question.</h4>
+							<p data-when="chat" hidden>Chat and voice used the same gateway.</p>
+						</li>
+						<li class="step" data-step="1">
+							<span class="step-n">Step 2</span>
+							<h4>A fine-tuned Qwen3 model and LangGraph agents drafted the answer.</h4>
+							<ul class="pair push">
+								<li>ESC guidelines, through RAG</li>
+								<li>MCP tools: patient details, latest vitals, recent measurements</li>
+							</ul>
+						</li>
+						<li class="step" data-step="2">
+							<span class="step-n">Step 3</span>
+							<h4>Draft answer</h4>
+							<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+							<ul class="gates push">
+								<li class="gate" data-when="pass"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span><span>1. Rule-based checks: passed</span></li>
+								<li class="gate gate--failed" data-when="fail" hidden><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span>1. Rule-based checks: failed</span></li>
+								<li class="gate" data-when="voice pass"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span><span>2. Evaluation agent: passed</span></li>
+								<li class="gate gate--off" data-when="voice fail" hidden><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></span><span>2. Evaluation agent: not shown</span></li>
+								<li class="gate gate--off" data-when="chat" hidden><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></span><span>2. Evaluation agent: voice only</span></li>
+							</ul>
+						</li>
+						<li class="step" data-step="3">
+							<span class="step-n">Step 4</span>
+							<div class="voice" aria-hidden="true" data-when="voice pass"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+							<div class="bars bars--back" aria-hidden="true" data-when="chat pass" hidden><i></i><i></i><i></i></div>
+							<h4 data-when="voice pass">The answer was spoken.</h4>
+							<p data-when="voice pass">Qwen3-TTS, with CosyVoice 2 as the fallback. The whole turn took about 1.5 seconds, safety check included.</p>
+							<h4 data-when="chat pass" hidden>The patient got a written answer.</h4>
+							<p data-when="chat pass" hidden>No speech services or evaluation agent.</p>
+							<h4 data-when="fail" hidden>Clinician review</h4>
+							<p data-when="fail" hidden>Flagged for a clinician to review. Nothing was regenerated automatically.</p>
+						</li>
+					</ol>
+					<figcaption class="scene-say" aria-live="polite"></figcaption>
+					<div class="scene-nav" hidden>
+						<button class="sys-btn" type="button" data-move="-1">Previous</button>
+						<button class="sys-btn sys-btn--go" type="button" data-move="1">Next</button>
+					</div>
+					<p class="fine">Illustration. Grey bars stand in for the question, draft and answer. It doesn't show how long each step took.</p>
+					<p class="fine">The pilot ran on-premise at a German university hospital.</p>
 				</figure>
 				<div class="case-more">
 					<div class="case-action">
@@ -1213,5 +1235,6 @@
 
 <script src="/assets/js/site.js?v=21" defer></script>
 <script src="/assets/js/showcase.js?v=5" defer></script>
+<script src="/assets/js/scenes.js?v=1" defer></script>
 </body>
 </html>

@@ -571,7 +571,7 @@ h3 {
 	.case .sys { margin-inline: calc(var(--gutter) * -0.6); padding: 0.7rem 0.5rem 1rem; border-radius: 18px; }
 	.case .sys-caption { padding-inline: 0.5rem; }
 	.case .node text { font-size: 14px; }
-	.case .sys-row, .case .sys-note { font-size: 13px; }
+	.case .sys-row { font-size: 13px; }
 }
 
 /* ---------------------------------------------------------------- system diagrams */
@@ -621,8 +621,6 @@ h3 {
 	transition: fill 0.35s var(--ease);
 }
 
-.node--guard rect { stroke-dasharray: 4 3; }
-
 .node.on rect { fill: rgba(231, 155, 60, 0.14); stroke: var(--amber); stroke-dasharray: none; }
 .node.on text { fill: var(--ink); }
 
@@ -630,12 +628,6 @@ h3 {
 .packet-glow { fill: var(--amber); opacity: 0; }
 .sys.is-live .packet { opacity: 1; }
 .sys.is-live .packet-glow { opacity: 0.22; }
-
-.sys-note {
-	fill: var(--soft);
-	font-size: 12px;
-	text-anchor: middle;
-}
 
 .sys-row {
 	fill: var(--soft);
@@ -674,14 +666,6 @@ h3 {
 	from { transform: scaleY(0.35); }
 	to { transform: scaleY(1); }
 }
-
-/* a side resource (MCP tools) that lights up while the agents are working */
-.sys-link { fill: none; stroke: var(--line); stroke-dasharray: 2 4; transition: stroke 0.35s var(--ease); }
-.tool rect { fill: var(--slate-deep); stroke: var(--line); transition: fill 0.35s var(--ease), stroke 0.35s var(--ease); }
-.tool text { fill: var(--soft); font-size: 12px; font-weight: 500; text-anchor: middle; transition: fill 0.35s var(--ease); }
-.sys:has(.node--agents.on) .sys-link { stroke: var(--amber); }
-.sys:has(.node--agents.on) .tool:not(.tool--review) rect { fill: rgba(231, 155, 60, 0.1); stroke: var(--amber); }
-.sys:has(.node--agents.on) .tool:not(.tool--review) text { fill: var(--ink); }
 
 .graph line { stroke: var(--line); stroke-width: 1.2; transition: stroke 0.35s var(--ease); }
 .graph circle { fill: var(--slate); transition: fill 0.35s var(--ease); }
@@ -733,18 +717,10 @@ h3 {
 .sys.is-phone .d-only { display: none; }
 .sys-metric.m-only { text-anchor: end; }
 .sys.is-phone .node text { font-size: 13.5px; }
-.sys.is-phone .sys-row, .sys.is-phone .sys-note, .sys.is-phone .tool text, .sys.is-phone .sys-metric { font-size: 13px; }
+.sys.is-phone .sys-row, .sys.is-phone .sys-metric { font-size: 13px; }
 
 /* a stopped packet is slate: amber only ever means data moving */
 .packet.is-waiting, .packet-glow.is-waiting { opacity: 0 !important; }
-.sys-path--alt { opacity: 0; transition: opacity 0.3s var(--ease); }
-.sys:has(.node.is-fail) .sys-path--alt { opacity: 1; }
-.packet--held { fill: var(--slate); stroke: var(--soft); stroke-width: 1; }
-.packet-glow.packet--held { opacity: 0 !important; }
-.node.is-fail rect { fill: var(--slate-deep); stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 3; }
-.node.is-fail text { fill: var(--ink); }
-.tool--review.on rect { stroke: var(--ink); }
-.tool--review.on text { fill: var(--ink); }
 .sys-metric.is-off { fill: var(--soft); }
 .sys-bracket.is-off { stroke: var(--soft); }
 
@@ -888,19 +864,115 @@ html:not(.js) .how { display: none; }
 /* its long label needs room in the box in both layouts */
 .sys .node--ext text, .sys.is-phone .node--ext text, .case .sys .node--ext text { font-size: 12.6px; }
 
-/* SuperDoc voice and chat: lane b shows only in mode b */
-.sys-path--b { opacity: 0; transition: opacity 0.3s var(--ease); }
-.sys.is-b .sys-path--b { opacity: 1; }
-.sys.is-b .sys-path--a { opacity: 0.25; }
-.node--voice { transition: opacity 0.3s var(--ease); }
-.sys.is-b .node--voice { opacity: 0.32; }
-.sys.is-b .sys-metric--turn { display: none; }
-
 /* MedScribe words: a word that has not arrived is a ghost */
 .words { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
 .sys.is-phone .words { font-size: 13px; }
 .word { transition: fill-opacity 0.2s var(--ease); }
 .word.is-off { fill-opacity: 0.14; }
+
+/* ---------------------------------------------------------------- step-by-step scenes */
+
+/* amber marks only the current step, and nothing moves by itself */
+.scene {
+	margin: 0;
+	padding: clamp(1rem, 2.4vw, 1.6rem);
+	border: 1px solid var(--line-soft);
+	border-radius: 22px;
+	background:
+		radial-gradient(90% 70% at 78% -8%, rgba(138, 148, 150, 0.3), transparent 62%),
+		radial-gradient(70% 60% at 0% 100%, rgba(60, 71, 73, 0.3), transparent 65%),
+		var(--surface);
+}
+.case > .scene { align-self: start; }
+.scene p, .scene h4 { margin: 0; }
+.scene-controls, .scene-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.scene-controls { margin-bottom: 1rem; }
+.scene .sys-btn { min-height: 32px; padding: 0.3rem 0.85rem; font-size: 0.82rem; }
+
+.scene-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.7rem; }
+.scene .step {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	min-width: 0;
+	padding: 1rem;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: linear-gradient(165deg, rgba(138, 148, 150, 0.13), rgba(21, 25, 26, 0.72) 58%);
+	transition: border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.scene .step.is-on { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 18px 50px -22px rgba(231, 155, 60, 0.55); }
+.scene .step-n { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; line-height: 1; color: var(--soft); }
+.scene .step-n::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--slate); transition: background-color 0.5s var(--ease); }
+.scene .step.is-on .step-n::before { background: var(--amber); }
+.scene .step h4 { font-size: 1.12rem; font-weight: 600; line-height: 1.28; letter-spacing: -0.01em; text-wrap: balance; }
+.scene .step p { font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
+.scene .push { margin-top: auto; }
+
+/* grey bars stand in for words */
+.scene .bars { display: grid; gap: 0.4rem; padding: 0.75rem; border-radius: 12px; background: rgba(10, 9, 8, 0.5); }
+.scene .bars i { display: block; height: 8px; border-radius: 4px; background: rgba(199, 205, 206, 0.36); }
+.scene .bars i:nth-child(2) { width: 78%; }
+.scene .bars i:nth-child(3) { width: 52%; }
+.scene .bars--said { border-bottom-left-radius: 3px; }
+.scene .bars--back { border-bottom-right-radius: 3px; }
+.scene .voice { display: flex; align-items: center; gap: 4px; height: 44px; }
+.scene .voice i { width: 5px; border-radius: 3px; background: #8a9496; }
+.scene .step.is-on .voice i { background: var(--amber); }
+.scene .voice i:nth-child(1) { height: 38%; } .scene .voice i:nth-child(2) { height: 70%; } .scene .voice i:nth-child(3) { height: 50%; } .scene .voice i:nth-child(4) { height: 100%; }
+.scene .voice i:nth-child(5) { height: 62%; } .scene .voice i:nth-child(6) { height: 34%; } .scene .voice i:nth-child(7) { height: 84%; } .scene .voice i:nth-child(8) { height: 56%; }
+.scene .voice i:nth-child(9) { height: 92%; } .scene .voice i:nth-child(10) { height: 44%; } .scene .voice i:nth-child(11) { height: 66%; } .scene .voice i:nth-child(12) { height: 30%; }
+
+/* two sources side by side, in no order */
+.scene .pair { display: grid; grid-template-columns: minmax(min-content, 0.9fr) minmax(min-content, 1.1fr); gap: 0.4rem; }
+.scene .pair li { padding: 0.55rem 0.5rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(10, 9, 8, 0.45); font-size: 0.8rem; line-height: 1.35; color: var(--ink); }
+
+/* two separate gates, in order */
+.scene .gates { display: grid; gap: 0.45rem; }
+.scene .gate {
+	display: grid;
+	grid-template-columns: 30px minmax(0, 1fr);
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.5rem 0.6rem;
+	border: 1px solid #8a9496;
+	border-radius: 12px;
+	background: rgba(60, 71, 73, 0.5);
+	font-size: 0.86rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.scene .mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #c7cdce; color: #0a0908; }
+.scene .mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scene .gate--failed { border: 1.5px dashed var(--ink); background: var(--slate-deep); }
+.scene .gate--failed .mark { background: var(--ink); }
+.scene .gate--off { border: 1px dashed var(--line); background: none; color: var(--muted); font-weight: 500; }
+.scene .gate--off .mark { border: 1px dashed var(--soft); background: none; color: var(--soft); }
+.scene.is-review .step:last-child { border-style: dashed; }
+
+/* room for the longest caption, so Next never moves */
+.scene-say { min-height: 5.7em; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line-soft); font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.scene-nav { margin-top: 0.7rem; }
+.scene > .fine { margin-top: 0.9rem; }
+.scene > .fine + .fine { margin-top: 0.2rem; }
+.scene [hidden], html:not(.js) .scene-say { display: none !important; }
+
+@media (max-width: 1159px) { .case > .scene { max-width: 44rem; } }
+@media (max-width: 600px) { .scene .sys-btn { min-height: 44px; padding: 0.5rem 0.95rem; font-size: 0.84rem; } }
+
+/* on phones the steps share one cell and only the current one shows, so nothing jumps.
+   scenes.js adds is-ready: if it doesn't load, every step still shows */
+@media screen and (max-width: 599px) {
+	.scene { margin-inline: calc(var(--gutter) * -0.6); padding: 0.9rem 0.8rem 1rem; border-radius: 18px; }
+	.scene-steps { grid-template-columns: minmax(0, 1fr); }
+	.scene.is-ready .step { grid-area: 1 / 1; visibility: hidden; }
+	.scene.is-ready .step.is-on { visibility: visible; }
+	.scene .step { padding: 1.1rem; }
+	.scene .step h4 { font-size: 1.25rem; }
+	.scene .step p, .scene .gate, .scene .pair li { font-size: 0.92rem; }
+	.scene-say { min-height: 7.2em; }
+}
+@media screen and (max-width: 374px) { .scene-say { min-height: 8.8em; } }
 
 /* ---------------------------------------------------------------- cards */
 
@@ -1661,9 +1733,14 @@ html:not(.js) .fab-side { display: none; }
 	.stratum { grid-template-columns: 9rem 1fr; }
 	.stratum .chips { grid-column: 2; }
 	.lane-track, .lane-fill, .lane-wave i, .rag-stack span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.scene, .scene .step, .scene .bars, .scene .pair li, .scene .gate { background: #fff; }
+	.scene .step, .scene .step.is-on { border-color: var(--line); box-shadow: none; break-inside: avoid; }
+	.scene .step-n::before, .scene .step.is-on .step-n::before, .scene .voice i, .scene .step.is-on .voice i, .scene .bars i { background: #8a9496; }
+	.scene .gate--failed .mark { color: #fff; }
+	.scene .bars i, .scene .voice i, .scene .mark, .scene .step-n::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.scene-say, .scene-controls, .scene-nav { display: none !important; }
 	.sys-arrow { stroke: rgba(0, 0, 0, 0.5); }
 	.sys-path { stroke: rgba(0, 0, 0, 0.35); animation: none; }
-	.sys-path--alt, .sys-path--b { opacity: 0; }
 	.word.is-off { fill-opacity: 1; }
 	.timeline::after, .strata-rail::after { animation: none; transform: none !important; }
 	.inn-maps img { image-rendering: auto; }

@@ -704,30 +704,6 @@
 		};
 	}
 
-	/* a second path through some of the same nodes that runs instead of the first */
-	function altLane(d, keep) {
-		var a = d.lanes[0], b = d.lanes[1], word = wording(d);
-		if (!a || !b) { return null; }
-		b.nodes = a.nodes.filter(function (node) { return node.el.matches(keep); })
-			.map(function (node) { return { el: node.el, at: 0 }; });
-		b.off = true;
-		d.wait(b, true);
-		return function (useB) {
-			var on = useB ? b : a, off = useB ? a : b;
-			[on, off].forEach(function (lane) {
-				if (lane.onReset) { lane.onReset(lane); }
-				d.light(lane, null);
-				lane.off = lane === off;
-				lane.held = 0;
-				lane.pos = 0;
-				d.wait(lane, lane.off);
-			});
-			d.figure.classList.toggle('is-b', useB);
-			word(useB);
-			d.measure();
-		};
-	}
-
 	/* two buttons, one pressed; each announces its own caption */
 	function modes(d, acts, apply) {
 		var says = [d.figure.querySelector('.sys-say').textContent, d.figure.getAttribute('data-say-b')];
@@ -743,80 +719,6 @@
 				d.announce(says[i], true);
 			};
 		});
-	}
-
-	/* SuperDoc: Voice takes the full loop; Chat skips both speech services and has the
-	   rule-based checks only. */
-	function superDoc(d) {
-		var swap = altLane(d, '.node--app, .node--gw, .node--agents, .node--guard');
-		if (swap) { modes(d, ['voice', 'chat'], swap); }
-		failCheck(d);
-	}
-
-	/* SuperDoc: "Fail a check", in both modes. The confirmed behaviour: a draft that failed
-	   validation was held back and flagged for a clinician; the patient never got it. */
-	function failCheck(d) {
-		var alt = d.svg.querySelector('.sys-path--alt');
-		var review = d.svg.querySelector('.tool--review');
-		var box = d.svg.querySelector('.node--guard');
-		if (!alt || !box) { return; }
-		var label = box.querySelector('text');
-		var name = label.textContent;
-		var failing = false;
-
-		d.lanes.forEach(function (lane) {
-			var guard = lane.nodes.filter(function (node) { return node.el === box; })[0];
-			var dots = [lane.packet, lane.glow];
-			if (!guard) { return; }
-
-			function back() {
-				if (lane.path === lane.main) { return; }
-				lane.path = lane.main; lane.pos = 0;
-				lane.total = lane.mainTotal; lane.duration = lane.mainDuration;
-				dots.forEach(function (dot) { if (dot) { dot.classList.remove('packet--held'); } });
-				box.classList.remove('is-fail');
-				label.textContent = name;
-				if (review) { review.classList.remove('on'); }
-			}
-
-			lane.onMove = function () {
-				if (!failing || lane.path !== lane.main || lane.pos < guard.at) { return; }
-				d.light(lane, null);
-				box.classList.add('is-fail');
-				label.textContent = 'Held for review';
-				dots.forEach(function (dot) { if (dot) { dot.classList.add('packet--held'); } });
-				lane.path = alt; lane.pos = 0; lane.total = alt.getTotalLength(); lane.duration = 900;
-				d.announce('This draft failed a check. It was held back and flagged for a clinician to review. The patient never ' +
-					(d.figure.classList.contains('is-b') ? 'saw' : 'heard') + ' it.', true);
-			};
-			lane.onLap = function () {
-				if (lane.path !== alt) { return; }
-				lane.pos = lane.total;
-				lane.held = 1600;
-				if (review) { review.classList.add('on'); }
-			};
-			lane.onRelease = back;
-			lane.onReset = back;
-		});
-
-		d.actions.fail = function (b) {
-			failing = !failing;
-			b.setAttribute('aria-pressed', String(failing));
-			if (failing) {
-				/* start at the agents, so the failed check is not a whole lap away */
-				d.lanes.forEach(function (lane) {
-					var agents = lane.nodes.filter(function (node) { return node.el.classList.contains('node--agents'); })[0];
-					if (lane.off || !agents || lane.path !== lane.main) { return; }
-					lane.held = 0;
-					lane.pos = agents.at;
-					d.render(lane);
-				});
-				d.pause(false);
-			}
-			d.announce(failing
-				? 'This draft fails the validation layer.'
-				: 'From the next lap, drafts pass the checks again.', true);
-		};
 	}
 
 	/* RAG: index once, then only the answering lane loops and narrates. Unbatched, it
@@ -923,7 +825,7 @@
 		});
 	}
 
-	var features = { superdoc: superDoc, rag: ragLanes, medscribe: takeTurns };
+	var features = { rag: ragLanes, medscribe: takeTurns };
 	var figures = all('[data-sys]');
 
 	if (figures.length) {
