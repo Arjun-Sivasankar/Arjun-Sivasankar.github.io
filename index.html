@@ -306,21 +306,19 @@
 					<h3 id="case-docscan">DocScan, an OCR service for patient documents</h3>
 					<p class="hook">I started with DeepSeek-OCR 2 and moved to PaddleOCR-VL. It did better on public benchmarks and in our own tests on our documents.</p>
 				</div>
-				<figure class="case-visual sys sys--still">
-					<svg viewBox="0 0 320 206" role="img" aria-labelledby="sys-docscan-title">
-						<title id="sys-docscan-title">Patients used DocScan to send documents to practitioners at their hospital organization. Its OCR model changed from DeepSeek-OCR 2 to PaddleOCR-VL, chosen on public benchmarks and our own tests.</title>
-						<path class="cv-line" d="M86,30 H108 M196,30 H212 M152,50 V82"/>
-						<rect class="cv-pane" x="4" y="10" width="82" height="40" rx="11"/><text class="cv-text" x="45" y="35" text-anchor="middle">Patients</text>
-						<rect class="cv-pane" x="108" y="10" width="88" height="40" rx="11"/><text class="cv-text cv-text--strong" x="152" y="35" text-anchor="middle">DocScan</text>
-						<rect class="cv-pane" x="212" y="10" width="104" height="40" rx="11"/><text class="cv-text" x="264" y="35" text-anchor="middle">Practitioners</text>
-						<rect class="sys-zone" x="4" y="82" width="312" height="120" rx="14"/>
-						<text class="cv-text" x="16" y="104">Its OCR model</text>
-						<rect class="cv-pane cv-pane--old" x="16" y="114" width="126" height="38" rx="10"/><text class="cv-text cv-struck" x="79" y="138" text-anchor="middle">DeepSeek-OCR 2</text>
-						<path class="cv-arrow" d="M148,133 H168 M163,128 L168,133 L163,138"/>
-						<rect class="cv-pane cv-pane--new" x="176" y="114" width="128" height="38" rx="10"/><text class="cv-text cv-text--strong" x="240" y="138" text-anchor="middle">PaddleOCR-VL</text>
-						<text class="cv-note" x="160" y="172">chosen on public benchmarks</text>
-						<text class="cv-note" x="160" y="190">and our own tests</text>
-					</svg>
+				<figure class="case-visual scene scene--still" aria-label="DocScan: who sent documents to whom">
+					<div class="route">
+						<p class="box">Patients uploaded medical reports and invoices</p>
+						<svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg>
+						<p class="box box--mid">DocScan: OCR service for patient documents</p>
+						<svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg>
+						<p class="box">Practitioners at their hospital organization</p>
+					</div>
+					<div class="ocr">
+						<p class="tag-line">The OCR model</p>
+						<p><strong>PaddleOCR-VL</strong> replaced DeepSeek-OCR 2, after doing better on public benchmarks and in our own tests.</p>
+					</div>
+					<p class="fine">The arrows show who sent documents to whom. They don't show when OCR ran.</p>
 				</figure>
 				<div class="case-more">
 					<div class="case-limits">

@@ -963,8 +963,25 @@ html:not(.js) .how { display: none; }
 .scene .soap ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
 .scene .soap li { height: 56px; padding: 0.3rem 0.45rem; border: 1px solid var(--line); border-radius: 9px; background: rgba(10, 9, 8, 0.5); font-size: 0.86rem; font-weight: 600; }
 
+/* DocScan: a still drawing. The arrows show who sent documents to whom, not when OCR ran */
+.scene .route { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.scene .route .box { display: grid; place-items: center; align-self: stretch; min-height: 128px; padding: 0.8rem 0.6rem; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(165deg, rgba(138, 148, 150, 0.13), rgba(21, 25, 26, 0.72) 58%); font-size: 0.875rem; line-height: 1.35; text-align: center; }
+.scene .route .box--mid { border-color: #8a9496; background: rgba(60, 71, 73, 0.55); font-weight: 600; }
+.scene .ocr { margin-top: 1.1rem; padding: 1rem; border: 1px dashed rgba(199, 205, 206, 0.42); border-radius: 16px; }
+.scene .ocr p { font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.scene .ocr .tag-line { margin-bottom: 0.35rem; font-size: 0.82rem; line-height: 1.6; color: var(--soft); }
+.scene .ocr strong { display: block; margin-bottom: 0.15rem; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+
 @media (max-width: 1159px) { .case > .scene { max-width: 44rem; } }
 @media (max-width: 600px) { .scene .sys-btn { min-height: 44px; padding: 0.5rem 0.95rem; font-size: 0.84rem; } }
+
+/* boxes joined by arrows stack when there is little room, on paper too */
+@media (max-width: 599px) {
+	.scene .note-row { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+	.scene .arrow { transform: rotate(90deg); justify-self: center; }
+	.scene .route { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+	.scene .route .box { min-height: 64px; }
+}
 
 /* on phones the steps share one cell and only the current one shows, so nothing jumps.
    scenes.js adds is-ready: if it doesn't load, every step still shows */
@@ -980,8 +997,6 @@ html:not(.js) .how { display: none; }
 	.scene .zone { padding: 0.6rem; }
 	.scene .listen { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
 	.scene .step .words { min-height: 7.4rem; font-size: 1.3rem; }
-	.scene .note-row { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
-	.scene .arrow { transform: rotate(90deg); justify-self: center; }
 	.scene .step .box { min-height: 64px; }
 }
 @media screen and (max-width: 374px) { .scene-say { min-height: 8.8em; } }
@@ -1016,10 +1031,6 @@ svg.card-visual { padding: 0.4rem; }
 
 .cv-frame, .cv-pane { fill: var(--slate-deep); stroke: var(--slate); stroke-width: 1.2; }
 .cv-pane--check { stroke: var(--ink); stroke-dasharray: 4 3; }
-.cv-pane--old { fill: none; stroke-dasharray: 4 3; }
-.cv-pane--new { stroke: var(--ink); }
-.cv-arrow { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sys--still svg { max-width: 28rem; margin-inline: auto; }
 .cv-bar { fill: var(--raise); }
 .cv-doc { fill: none; stroke: var(--line); }
 .cv-line, .cv-axis { fill: none; stroke: var(--line); stroke-width: 1.4; }
@@ -1027,7 +1038,6 @@ svg.card-visual { padding: 0.4rem; }
 .cv-text--strong { fill: var(--ink); font-weight: 600; }
 .cv-note { fill: var(--soft); font-size: 14px; text-anchor: middle; }
 .cv-big { fill: var(--ink); font-size: 22px; font-weight: 500; }
-.cv-struck { fill: var(--soft); text-decoration: line-through; }
 .cv-dot { fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .cv-splat circle { fill: var(--slate); }
 .cv-tick { stroke: var(--muted); stroke-width: 2; }
@@ -1741,9 +1751,9 @@ html:not(.js) .fab-side { display: none; }
 	.stratum { grid-template-columns: 9rem 1fr; }
 	.stratum .chips { grid-column: 2; }
 	.lane-track, .lane-fill, .lane-wave i, .rag-stack span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-	.scene, .scene .step, .scene .bars, .scene .pair li, .scene .gate, .scene .words span, .scene .step .box, .scene .soap li { background: #fff; }
+	.scene, .scene .step, .scene .bars, .scene .pair li, .scene .gate, .scene .words span, .scene .step .box, .scene .route .box, .scene .soap li { background: #fff; }
 	.scene .words .off { opacity: 1; }
-	.scene .zone { border-color: #8a9496; }
+	.scene .zone, .scene .ocr { border-color: #8a9496; }
 	.scene .arrow { stroke: #555; }
 	.scene .step, .scene .step.is-on { border-color: var(--line); box-shadow: none; break-inside: avoid; }
 	.scene .step-n::before, .scene .step.is-on .step-n::before, .scene .voice i, .scene .step.is-on .voice i, .scene .bars i, .scene .who i, .scene .who li:nth-child(2) i { background: #8a9496; }
