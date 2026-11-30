@@ -229,41 +229,59 @@
 					<p class="kicker">Docs4D · described, not shown <span class="badge">Piloted</span></p>
 					<h3 id="case-medscribe">MedScribe, live clinical transcription</h3>
 					<p class="hook">Moving from chunked faster-whisper to streaming NVIDIA Parakeet put text on the screen while the clinician was still speaking.</p>
-					<p class="how">Switch between Streaming and Chunked.</p>
+					<p class="how">Press Streaming or Chunked to see the words arrive, then press Next.</p>
 				</div>
-				<figure class="case-visual sys" data-sys="medscribe" data-say-b="Chunked, as with faster-whisper at the start: the audio waited for a chunk to fill, then a block of words arrived at once.">
-					<svg viewBox="0 0 480 280" data-m="0 0 320 404" role="img" aria-labelledby="sys3-title">
-						<title id="sys3-title">MedScribe: clinic audio fed two lanes inside one clinic's isolated space. While the clinician spoke, Parakeet streamed live text word by word; with chunked transcription, words arrived in blocks. After the conversation, a separate diarization module labelled the speakers and the transcript became a SOAP note.</title>
-						<rect class="sys-zone" x="4" y="30" width="472" height="244" rx="18" data-m="4,30,312,320"/>
-						<text class="sys-row" x="462" y="20" text-anchor="end" data-m="312,20,end">One clinic's isolated space</text>
-						<g class="wave" aria-hidden="true" data-m="100,-58">
-							<rect x="22" y="130" width="5" height="40" rx="2.5"/><rect x="31" y="122" width="5" height="56" rx="2.5"/><rect x="40" y="136" width="5" height="28" rx="2.5"/><rect x="49" y="116" width="5" height="68" rx="2.5"/><rect x="58" y="128" width="5" height="44" rx="2.5"/><rect x="67" y="138" width="5" height="24" rx="2.5"/><rect x="76" y="120" width="5" height="60" rx="2.5"/><rect x="85" y="132" width="5" height="36" rx="2.5"/><rect x="94" y="140" width="5" height="20" rx="2.5"/>
-						</g>
-						<text class="sys-row sys-row--mid" x="60" y="212" data-m="160,50">Clinic audio</text>
-						<text class="sys-row d-only" x="172" y="62">Live, while the clinician speaks</text>
-						<text class="sys-row sys-row--mid m-only" x="84" y="336">Live, while speaking</text>
-						<text class="sys-row" x="172" y="252" data-m="236,336,middle">After the conversation</text>
-						<text class="words" x="176" y="146" data-m="16,372"><tspan class="word">Blood</tspan> <tspan class="word">pressure</tspan> <tspan class="word">has</tspan> <tspan class="word">been</tspan> <tspan class="word">stable</tspan> <tspan class="word">since</tspan></text>
-						<text class="words" x="176" y="164" data-m="16,390"><tspan class="word">the</tspan> <tspan class="word">last</tspan> <tspan class="word">visit</tspan></text>
-						<path class="sys-path" d="M106,150 C140,150 140,96 172,96 H405" data-m="M160,130 C160,165 84,160 84,190 V292"/>
-						<path class="sys-path" d="M106,150 C140,150 140,204 172,204 H405" data-m="M160,130 C160,165 236,160 236,190 V292"/>
-						<g class="node node--asr" data-path="0" data-m="16,190" data-say="Parakeet streamed text to the screen while the clinician spoke." data-say-b="Chunked transcription waited for each chunk of audio before it produced text."><rect x="172" y="74" width="136" height="44" rx="12"/><text x="240" y="101" data-b="faster-whisper">Parakeet streaming</text></g>
-						<g class="node node--live" data-path="0" data-m="16,270" data-say="Live text appeared as it was spoken." data-say-b="Text appeared in blocks, a chunk behind the speaker."><rect x="337" y="74" width="136" height="44" rx="12"/><text x="405" y="101">Live text</text></g>
-						<g class="node" data-path="1" data-m="168,190" data-say="After the conversation, a separate diarization module labelled who said what."><rect x="172" y="182" width="136" height="44" rx="12"/><text x="240" y="209">Speaker diarization</text></g>
-						<g class="node" data-path="1" data-m="168,270" data-say="NER and structured output turned the transcript into a SOAP note."><rect x="337" y="182" width="136" height="44" rx="12"/><text x="405" y="209">SOAP note</text></g>
-						<circle class="packet-glow" data-path="0" r="13"/>
-						<circle class="packet" data-path="0" data-dur="3.2" r="5"/>
-						<circle class="packet-glow" data-path="1" r="13"/>
-						<circle class="packet" data-path="1" data-dur="3.2" r="5"/>
-					</svg>
-					<div class="sys-controls" hidden>
-						<button class="sys-btn" type="button" data-act="stream" aria-pressed="true">Streaming</button>
-						<button class="sys-btn" type="button" data-act="chunk" aria-pressed="false">Chunked</button>
-						<button class="sys-btn" type="button" data-act="pause" aria-pressed="false">Pause</button>
-						<button class="sys-btn" type="button" data-act="step">Next stage</button>
+				<figure class="case-visual scene scene--rows" data-scene="medscribe" aria-label="MedScribe, step by step">
+					<div class="scene-controls" hidden>
+						<button class="sys-btn" type="button" data-mode="stream" aria-pressed="true">Streaming</button>
+						<button class="sys-btn" type="button" data-mode="chunk" aria-pressed="false">Chunked</button>
 					</div>
-					<figcaption class="sys-caption"><span class="live" aria-hidden="true"></span><span class="sys-say" aria-live="off">One stream of audio, two lanes: live text while the clinician spoke, then a speaker-labelled transcript that became the note.</span></figcaption>
-					<p class="fine">The sentence and its pace are illustrative. No measured latency is shown.</p>
+					<div class="zone">
+						<p class="zone-name">One clinic's isolated data</p>
+						<ol class="scene-steps">
+							<li class="step" data-step="0">
+								<span class="step-n">Step 1</span>
+								<h4 data-when="stream">Real-time transcription: streaming Parakeet.</h4>
+								<h4 data-when="chunk" hidden>Chunk-based transcription: faster-whisper, used at first.</h4>
+								<div class="listen">
+									<div class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+									<div>
+										<p class="tag-line" data-when="stream">Live text, word by word</p>
+										<p class="words" data-when="stream"><span>Blood</span> <span>pressure</span> <span>has</span> <span>been</span> <span>stable</span> <span>since</span> <span>the</span> <span>last</span> <span>visit</span></p>
+										<p class="tag-line" data-when="chunk" hidden>Text in blocks</p>
+										<p class="words words--blocks" data-when="chunk" hidden><span>Blood pressure has</span> <span>been stable since</span> <span>the last visit</span></p>
+									</div>
+								</div>
+							</li>
+							<li class="step" data-step="1">
+								<span class="step-n">Step 2</span>
+								<h4>After the conversation:</h4>
+								<p>A separate diarization module labelled who said what.</p>
+								<ul class="who" data-say="Speaker 1, Speaker 2, Speaker 1">
+									<li>Speaker 1<i aria-hidden="true"></i></li>
+									<li>Speaker 2<i aria-hidden="true"></i></li>
+									<li>Speaker 1<i aria-hidden="true"></i></li>
+								</ul>
+							</li>
+							<li class="step" data-step="2">
+								<span class="step-n">Step 3</span>
+								<div class="note-row">
+									<p class="box">NER + structured output</p>
+									<svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg>
+									<div class="soap" data-say="SOAP note: S, O, A, P">
+										<p>SOAP note</p>
+										<ul><li>S</li><li>O</li><li>A</li><li>P</li></ul>
+									</div>
+								</div>
+							</li>
+						</ol>
+					</div>
+					<figcaption class="scene-say" aria-live="polite"></figcaption>
+					<div class="scene-nav" hidden>
+						<button class="sys-btn" type="button" data-move="-1">Previous</button>
+						<button class="sys-btn sys-btn--go" type="button" data-move="1">Next</button>
+					</div>
+					<p class="fine">The sentence, its pace and the grey bars are illustrative. No measured latency is shown.</p>
 				</figure>
 				<div class="case-more">
 					<details class="details" data-project-details>

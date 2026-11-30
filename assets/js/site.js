@@ -693,34 +693,6 @@
 	/* one full lap of a lane on its main path, rest at the end included (ms) */
 	function lapTime(lane) { return lane.duration * (1 + lane.dwell / lane.total); }
 
-	/* mode B wording: labels carry data-b, nodes carry data-say-b */
-	function wording(d) {
-		var labels = all('[data-b]', d.svg), nodes = all('[data-say-b]', d.svg);
-		labels.forEach(function (el) { el._a = el.textContent; });
-		nodes.forEach(function (el) { el._a = el.getAttribute('data-say'); });
-		return function (b) {
-			labels.forEach(function (el) { el.textContent = b ? el.getAttribute('data-b') : el._a; });
-			nodes.forEach(function (el) { el.setAttribute('data-say', b ? el.getAttribute('data-say-b') : el._a); });
-		};
-	}
-
-	/* two buttons, one pressed; each announces its own caption */
-	function modes(d, acts, apply) {
-		var says = [d.figure.querySelector('.sys-say').textContent, d.figure.getAttribute('data-say-b')];
-		var current = 0;
-		acts.forEach(function (act, i) {
-			d.actions[act] = function () {
-				if (i === current) { return; }
-				current = i;
-				acts.forEach(function (other, j) {
-					d.figure.querySelector('[data-act="' + other + '"]').setAttribute('aria-pressed', String(i === j));
-				});
-				apply(i === 1);
-				d.announce(says[i], true);
-			};
-		});
-	}
-
 	/* RAG: index once, then only the answering lane loops and narrates. Unbatched, it
 	   crawls through the reranker; no figure is shown for that case. */
 	function ragLanes(d) {
@@ -761,71 +733,7 @@
 		};
 	}
 
-	/* MedScribe: live text while the clinician spoke, the diarized note after the
-	   conversation. The two lanes take turns. Streaming sends words one by one; Chunked
-	   waits for a chunk to fill, then sends a block. No timing is claimed for either. */
-	function takeTurns(d) {
-		var a = d.lanes[0], b = d.lanes[1];
-		if (!a || !b) { return; }
-		function turn(lane, other) {
-			lane.onLap = function () {
-				lane.pos = 0;
-				lane.held = Infinity;
-				d.wait(lane, true);
-				if (other.held === Infinity) { other.held = 1; }
-			};
-			lane.onRelease = function () { d.wait(lane, false); };
-		}
-		turn(a, b);
-		turn(b, a);
-		b.onLap();
-
-		var words = all('.word', d.svg), word = wording(d);
-		var asr = a.nodes[0], live = a.nodes[1];
-		var chunked = false, block = 0, full = false;
-		function show(n) { words.forEach(function (w, i) { w.classList.toggle('is-off', i >= n); }); }
-
-		a.onMove = function () {
-			if (a.held > 0) { return; }
-			if (!chunked) { show(Math.floor(clamp((a.pos - asr.at) / (live.at - asr.at)) * words.length + 0.01)); return; }
-			if (block > 2) { return; }
-			if (!full && a.pos >= asr.at) { a.pos = asr.at; a.held = 900; full = true; }
-			else if (full && a.pos >= live.at) {
-				full = false;
-				show(++block * 3);
-				if (block < 3) { a.pos = asr.at; }
-			}
-		};
-		a.onRelease = function () {
-			if (full) { return; }
-			block = 0;
-			show(0);
-			d.wait(a, false);
-		};
-		/* a still picture is always the whole sentence */
-		a.onReset = function () { full = false; show(words.length); };
-		d.onPause = function (on) { if (on) { show(words.length); } };
-		d.onMeasure = function () { a.slow = chunked ? { from: asr.at, to: live.at, factor: 2.5 } : null; };
-
-		modes(d, ['stream', 'chunk'], function (on) {
-			chunked = on;
-			full = false;
-			block = 0;
-			word(on);
-			d.onMeasure();
-			d.wait(b, true);
-			d.light(b, null);
-			b.held = Infinity;
-			b.pos = 0;
-			a.held = 0;
-			a.pos = 0;
-			d.wait(a, false);
-			show(0);
-			d.render(a);
-		});
-	}
-
-	var features = { rag: ragLanes, medscribe: takeTurns };
+	var features = { rag: ragLanes };
 	var figures = all('[data-sys]');
 
 	if (figures.length) {

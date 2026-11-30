@@ -651,17 +651,6 @@ h3 {
 	text-anchor: middle;
 }
 
-.wave rect {
-	fill: var(--amber);
-	opacity: 0.85;
-	transform-box: fill-box;
-	transform-origin: center;
-}
-.sys.is-live .wave rect { animation: talk 1.1s var(--ease) infinite alternate; }
-.wave rect:nth-child(2n) { animation-delay: -0.35s; }
-.wave rect:nth-child(3n) { animation-delay: -0.7s; }
-.wave rect:nth-child(4n) { animation-delay: -0.15s; }
-
 @keyframes talk {
 	from { transform: scaleY(0.35); }
 	to { transform: scaleY(1); }
@@ -704,7 +693,7 @@ h3 {
 .sys-btn:hover { color: var(--ink); border-color: var(--ink); }
 .sys-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .sys-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
-.sys.is-paused .sys-path, .sys.is-paused .wave rect, .sys.is-paused .live { animation-play-state: paused; }
+.sys.is-paused .sys-path, .sys.is-paused .live { animation-play-state: paused; }
 .sys.is-paused .live { background: var(--soft); }
 .js .node { cursor: pointer; }
 
@@ -864,12 +853,6 @@ html:not(.js) .how { display: none; }
 /* its long label needs room in the box in both layouts */
 .sys .node--ext text, .sys.is-phone .node--ext text, .case .sys .node--ext text { font-size: 12.6px; }
 
-/* MedScribe words: a word that has not arrived is a ghost */
-.words { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
-.sys.is-phone .words { font-size: 13px; }
-.word { transition: fill-opacity 0.2s var(--ease); }
-.word.is-off { fill-opacity: 0.14; }
-
 /* ---------------------------------------------------------------- step-by-step scenes */
 
 /* amber marks only the current step, and nothing moves by itself */
@@ -957,6 +940,29 @@ html:not(.js) .how { display: none; }
 .scene > .fine + .fine { margin-top: 0.2rem; }
 .scene [hidden], html:not(.js) .scene-say { display: none !important; }
 
+/* MedScribe: rows inside one clinic's space, with nothing drawn between steps 1 and 2 */
+.scene .zone { padding: 0.8rem; border: 1px dashed rgba(199, 205, 206, 0.42); border-radius: 18px; }
+.scene .zone-name { margin: 0 0.2rem 0.7rem; font-size: 0.86rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.scene--rows .scene-steps { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.scene--rows .step:first-child h4 { min-height: 2.56em; }
+.scene .listen { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.scene .step .tag-line { font-size: 0.82rem; color: var(--soft); }
+.scene .step .words { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.3rem 0.42rem; min-height: 4.4rem; margin-top: 0.35rem; font-size: 1.18rem; line-height: 1.35; color: var(--ink); }
+.scene .words span { transition: opacity 0.25s var(--ease); }
+.scene .words .off { opacity: 0; transition: none; }
+.scene .words--blocks span { padding: 0.14rem 0.55rem; border: 1px solid #8a9496; border-radius: 9px; background: rgba(60, 71, 73, 0.45); }
+.scene .who { display: grid; gap: 0.45rem; }
+.scene .who li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: 0.7rem; font-size: 0.86rem; font-weight: 600; }
+.scene .who i { width: 86%; height: 12px; border-radius: 6px; background: rgba(199, 205, 206, 0.36); }
+.scene .who li:nth-child(2) i { width: 58%; background: rgba(138, 148, 150, 0.75); }
+.scene .who li:nth-child(3) i { width: 70%; }
+.scene .note-row { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.25fr); align-items: center; gap: 0.6rem; }
+.scene .step .box { display: grid; place-items: center; min-height: 88px; padding: 0.7rem; border: 1px solid #8a9496; border-radius: 12px; background: rgba(60, 71, 73, 0.5); font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center; color: var(--ink); }
+.scene .arrow { width: 22px; height: 22px; fill: none; stroke: #c7cdce; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scene .step .soap p { margin-bottom: 0.4rem; font-size: 0.92rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.scene .soap ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
+.scene .soap li { height: 56px; padding: 0.3rem 0.45rem; border: 1px solid var(--line); border-radius: 9px; background: rgba(10, 9, 8, 0.5); font-size: 0.86rem; font-weight: 600; }
+
 @media (max-width: 1159px) { .case > .scene { max-width: 44rem; } }
 @media (max-width: 600px) { .scene .sys-btn { min-height: 44px; padding: 0.5rem 0.95rem; font-size: 0.84rem; } }
 
@@ -971,6 +977,12 @@ html:not(.js) .how { display: none; }
 	.scene .step h4 { font-size: 1.25rem; }
 	.scene .step p, .scene .gate, .scene .pair li { font-size: 0.92rem; }
 	.scene-say { min-height: 7.2em; }
+	.scene .zone { padding: 0.6rem; }
+	.scene .listen { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+	.scene .step .words { min-height: 7.4rem; font-size: 1.3rem; }
+	.scene .note-row { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+	.scene .arrow { transform: rotate(90deg); justify-self: center; }
+	.scene .step .box { min-height: 64px; }
 }
 @media screen and (max-width: 374px) { .scene-say { min-height: 8.8em; } }
 
@@ -1679,10 +1691,6 @@ html:not(.js) .fab-side { display: none; }
 	}
 
 	/* the system diagrams are the work itself, so they keep moving */
-	.sys.is-live .wave rect { animation-duration: 1.1s !important; }
-	.sys .wave rect:nth-child(2n) { animation-delay: -0.35s !important; }
-	.sys .wave rect:nth-child(3n) { animation-delay: -0.7s !important; }
-	.sys .wave rect:nth-child(4n) { animation-delay: -0.15s !important; }
 	/* the packets keep moving (Pause stops them); the dash flow and the blinking dot do not */
 	.sys .sys-path, .sys .live { animation: none !important; }
 	.sys .node rect, .sys .node text, .sys .graph line, .sys .graph circle { transition-duration: 0.35s !important; }
@@ -1733,15 +1741,17 @@ html:not(.js) .fab-side { display: none; }
 	.stratum { grid-template-columns: 9rem 1fr; }
 	.stratum .chips { grid-column: 2; }
 	.lane-track, .lane-fill, .lane-wave i, .rag-stack span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-	.scene, .scene .step, .scene .bars, .scene .pair li, .scene .gate { background: #fff; }
+	.scene, .scene .step, .scene .bars, .scene .pair li, .scene .gate, .scene .words span, .scene .step .box, .scene .soap li { background: #fff; }
+	.scene .words .off { opacity: 1; }
+	.scene .zone { border-color: #8a9496; }
+	.scene .arrow { stroke: #555; }
 	.scene .step, .scene .step.is-on { border-color: var(--line); box-shadow: none; break-inside: avoid; }
-	.scene .step-n::before, .scene .step.is-on .step-n::before, .scene .voice i, .scene .step.is-on .voice i, .scene .bars i { background: #8a9496; }
+	.scene .step-n::before, .scene .step.is-on .step-n::before, .scene .voice i, .scene .step.is-on .voice i, .scene .bars i, .scene .who i, .scene .who li:nth-child(2) i { background: #8a9496; }
 	.scene .gate--failed .mark { color: #fff; }
-	.scene .bars i, .scene .voice i, .scene .mark, .scene .step-n::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.scene .bars i, .scene .who i, .scene .voice i, .scene .mark, .scene .step-n::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 	.scene-say, .scene-controls, .scene-nav { display: none !important; }
 	.sys-arrow { stroke: rgba(0, 0, 0, 0.5); }
 	.sys-path { stroke: rgba(0, 0, 0, 0.35); animation: none; }
-	.word.is-off { fill-opacity: 1; }
 	.timeline::after, .strata-rail::after { animation: none; transform: none !important; }
 	.inn-maps img { image-rendering: auto; }
 }
