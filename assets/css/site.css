@@ -963,6 +963,23 @@ html:not(.js) .how { display: none; }
 .scene .soap ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
 .scene .soap li { height: 56px; padding: 0.3rem 0.45rem; border: 1px solid var(--line); border-radius: 9px; background: rgba(10, 9, 8, 0.5); font-size: 0.86rem; font-weight: 600; }
 
+/* from tablets up, the rows are short enough to see Streaming and Next together */
+@media screen and (min-width: 600px) {
+	.scene--rows .scene-controls { margin-bottom: 0.8rem; }
+	.scene--rows .zone-name { margin-bottom: 0.4rem; }
+	.scene--rows .scene-steps { gap: 0.7rem; }
+	.scene--rows .step { gap: 0.45rem; padding: 0.8rem 1rem; }
+	.scene--rows .step h4 { font-size: 1rem; }
+	.scene--rows .step:first-child h4 { min-height: 0; }
+	.scene--rows .step .words { min-height: 4.2rem; margin-top: 0.2rem; font-size: 1.1rem; }
+	.scene--rows .who { grid-template-columns: 1.3fr 0.9fr 1.1fr; gap: 0.7rem; }
+	.scene--rows .who li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+	.scene--rows .who li:nth-child(n) i { width: 100%; }
+	.scene--rows .step .box { min-height: 64px; padding-block: 0.4rem; }
+	.scene--rows .step .soap p { margin-bottom: 0.2rem; line-height: 1.4; }
+	.scene--rows .soap li { height: 38px; }
+}
+
 /* DocScan: a still drawing. The arrows show who sent documents to whom, not when OCR ran */
 .scene .route { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; gap: 0.5rem; }
 .scene .route .box { display: grid; place-items: center; align-self: stretch; min-height: 128px; padding: 0.8rem 0.6rem; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(165deg, rgba(138, 148, 150, 0.13), rgba(21, 25, 26, 0.72) 58%); font-size: 0.875rem; line-height: 1.35; text-align: center; }
