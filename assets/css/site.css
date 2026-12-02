@@ -758,6 +758,15 @@ h3 {
 .index-grid strong { font-size: 0.95rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .pv-line { font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
 
+/* the cards rise in as they scroll into view and lift on hover or focus; CSS only, and off under reduced motion */
+@keyframes pv-rise { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.index-grid li { animation: pv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+	}
+	.index-grid a { transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.3s var(--ease); }
+	.index-grid a:hover, .index-grid a:focus-visible { transform: translateY(-3px); }
+}
 @media (max-width: 1000px) { .index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
 	.index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
