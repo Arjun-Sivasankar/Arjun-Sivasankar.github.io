@@ -1041,6 +1041,27 @@ html:not(.js) .how { display: none; }
 	.scene--rows .soap li { height: 38px; }
 }
 
+/* from 900 px, MedScribe's text runs across the top and its three steps sit side by side under it */
+@media screen and (min-width: 900px) {
+	#p-medscribe.case { display: block; }
+	#p-medscribe > .case-intro { max-width: 62rem; }
+	#p-medscribe > .case-intro .hook { max-width: 74ch; }
+	#p-medscribe > .case-visual { margin-top: 1.2rem; }
+	#p-medscribe > .case-more { margin-top: 1rem; max-width: 62rem; }
+	#p-medscribe .scene { max-width: none; }
+	#p-medscribe .scene--rows .scene-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+	/* room for Chunked's blocks, which wrap one line more than Streaming's words, so Next stays put */
+	#p-medscribe .scene--rows .step .words { min-height: 7.8rem; }
+}
+@media screen and (min-width: 900px) and (max-width: 1159px) {
+	#p-medscribe .scene .listen { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+	#p-medscribe .scene--rows .step .words { min-height: 6.4rem; }
+	#p-medscribe .scene--rows .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+	#p-medscribe .scene--rows .who li { font-size: 0.8rem; white-space: nowrap; }
+	#p-medscribe .scene .note-row { grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: 0.4rem; }
+	#p-medscribe .scene .arrow { transform: rotate(90deg); justify-self: center; }
+}
+
 /* DocScan: a still drawing. The arrows show who sent documents to whom, not when OCR ran */
 .scene .route { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; gap: 0.5rem; }
 .scene .route .box { display: grid; place-items: center; align-self: stretch; min-height: 128px; padding: 0.8rem 0.6rem; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(165deg, rgba(138, 148, 150, 0.13), rgba(21, 25, 26, 0.72) 58%); font-size: 0.875rem; line-height: 1.35; text-align: center; }
