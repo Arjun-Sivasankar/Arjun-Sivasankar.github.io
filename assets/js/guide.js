@@ -29,7 +29,7 @@
 	var prev = bar.firstChild, next = bar.lastChild, mid = bar.children[1];
 
 	function link(a, i) {
-		if (i < 0 || i >= ids.length) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.querySelector('.pb-name').textContent = ''; a.removeAttribute('aria-label'); return; }
+		if (i < 0 || i >= ids.length) { if (D.activeElement === a) { mid.focus(); } a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.querySelector('.pb-name').textContent = ''; a.removeAttribute('aria-label'); return; }
 		a.href = '#' + ids[i];
 		a.removeAttribute('aria-disabled');
 		a.querySelector('.pb-name').textContent = names[i];
@@ -44,7 +44,7 @@
 		link(prev, i - 1); link(next, i + 1);
 		mid.textContent = names[i] + ', ' + (i + 1) + ' of ' + ids.length;
 	}
-	/* the last project reached stays current until About */
+	/* the last project reached stays current */
 	var stops = ids.map(function (id) { return D.getElementById(id); });
 	window.__watchLine([D.getElementById('index')].concat(stops, D.getElementById('about')), function (e) { show(stops.indexOf(e)); });
 
@@ -58,20 +58,24 @@
 		setTimeout(function () { if (p) { history.pushState(null, '', '#' + p); D.getElementById(p).scrollIntoView(); } else { mid.focus(); } }, 30);
 	});
 	mid.addEventListener('click', win.open);
-	[prev, next].forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { (a.hasAttribute('href') ? a : mid).focus({ preventScroll: true }); }); }); });
+	[prev, next].forEach(function (a) { a.addEventListener('click', function () { if (D.activeElement === a) { setTimeout(function () { a.focus({ preventScroll: true }); }); } }); });
 	list.addEventListener('click', function (e) {
 		var a = e.target.closest('a[data-project]');
 		if (a) { e.preventDefault(); pick = a.dataset.project; }
 		if (a || e.target === list || e.target.className === 'pl-close') { win.close(); }
 	});
 
-	/* arrow keys, unless something else wants them */
+	/* arrow keys */
+	var down = null;
+	D.addEventListener('pointerdown', function (e) { down = e.target; });
 	D.addEventListener('keydown', function (e) {
 		var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key], t = e.target;
 		if (!step || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || bar.hidden || D.querySelector('dialog[open]') || D.body.classList.contains('intro-running')) { return; }
 		if (t !== D.body && t !== main && !bar.contains(t) && !rail.contains(t)) { return; }
+		/* a clicked sideways scroller keeps the keys */
+		for (var n = down; n && n !== D.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) { return; } }
 		var a = step < 0 ? prev : next;
-		if (a.hasAttribute('href')) { e.preventDefault(); a.click(); if (!bar.contains(t)) { t.focus({ preventScroll: true }); } }
+		if (a.hasAttribute('href')) { e.preventDefault(); a.click(); }
 	});
 
 	/* a link into a closed Details opens it */
