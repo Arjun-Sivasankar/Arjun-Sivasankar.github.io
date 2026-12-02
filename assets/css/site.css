@@ -49,8 +49,14 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	scroll-behavior: smooth;
-	scroll-padding-top: 6rem;
+	--nav-h: 73px; /* the header's height; guide.js measures it */
+	scroll-padding-top: calc(var(--nav-h) + 1.5rem);
 }
+@media (max-width: 880px) { html { --nav-h: 108px; } }
+@media (max-width: 359px) { html { --nav-h: 152px; } }
+/* room for the project bar: under the header from 900 px, at the bottom below that */
+@media (min-width: 900px) { html.js { scroll-padding-top: calc(var(--nav-h) + 40px + 1.5rem); } }
+@media (max-width: 899px) { html.js { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
 
 body {
 	margin: 0;
@@ -758,6 +764,43 @@ h3 {
 	.index-grid a { padding: 0.6rem 0.6rem 0.75rem; }
 	.index-grid strong { font-size: 0.88rem; }
 }
+
+/* ---------------------------------------------------------------- project guide (guide.js) */
+
+.project-bar {
+	position: fixed; left: 0; right: 0; top: var(--nav-h); z-index: 45;
+	display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem;
+	height: 40px; padding: 0 var(--gutter);
+	border-bottom: 1px solid var(--line-soft); background: rgba(10, 9, 8, 0.92); backdrop-filter: blur(8px);
+	font-size: 0.85rem;
+}
+.project-bar[hidden] { display: none; }
+.project-bar a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; color: var(--muted); text-decoration: none; }
+.project-bar a[href]:hover, .project-bar a[href]:focus-visible { color: var(--ink); }
+.pb-next { justify-self: end; }
+.pb-list { min-height: 32px; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.pb-list:hover, .pb-list:focus-visible { background: var(--raise); }
+@media (max-width: 899px) {
+	.project-bar { top: auto; bottom: 0; height: calc(52px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line-soft); border-bottom: 0; }
+	.project-bar a, .pb-list { min-height: 44px; }
+	.project-bar a { min-width: 44px; justify-content: center; }
+}
+@media (max-width: 600px) { .pb-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+.project-rail { display: none; }
+@media (min-width: 900px) {
+	.project-rail { position: fixed; top: 50%; left: calc(var(--thread-x, 1.5rem) - 12px); z-index: 44; display: grid; transform: translateY(-50%); }
+	html:not(.in-project) .project-rail { visibility: hidden; }
+	.project-rail a { position: relative; display: grid; place-items: center; width: 24px; height: 24px; }
+	.project-rail a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--soft); transition: transform 0.2s var(--ease); }
+	.project-rail a[aria-current]::before { background: var(--amber); transform: scale(1.5); }
+	.project-rail span { position: absolute; left: 30px; padding: 0.15rem 0.5rem; border-radius: 6px; background: var(--raise); font-size: 0.8rem; white-space: nowrap; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+	.project-rail a:hover span, .project-rail a:focus-visible span { opacity: 1; }
+}
+
+.project-list { width: min(64rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); }
+.project-list::backdrop { background: rgba(0, 0, 0, 0.7); }
+.pl-close { display: block; min-height: 44px; margin: 0 0 0.8rem auto; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 
 /* ---------------------------------------------------------------- chapters and project anatomy */
 
@@ -1781,6 +1824,7 @@ html:not(.js) .fab-side { display: none; }
 /* ---------------------------------------------------------------- print */
 
 @media print {
+	.project-bar, .project-rail, .project-list { display: none !important; }
 	.pv-f, .pv-dot.pv-f { fill: #999; } .pv-dot { fill: #ccc; } .pv-word { stroke: #aaa; } .pv-word--on { stroke: #666; }
 	/* the same tokens, inverted to ink on paper, so every text and diagram label stays legible */
 	:root {

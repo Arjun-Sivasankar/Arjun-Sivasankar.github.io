@@ -897,6 +897,7 @@
 		var mark = window.innerHeight * MARK;
 		var box = heroBox();
 		var x = Math.round(box.l + window.scrollX) + 0.5;
+		document.documentElement.style.setProperty('--thread-x', x + 'px'); /* the project rail sits on the thread */
 		var y0 = box.b + window.scrollY - RADIUS;
 		var y1 = docRect(cta).t;
 
