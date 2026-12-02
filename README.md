@@ -6,7 +6,7 @@ A projects-first showcase, not a copy of the CV. Plain HTML, one stylesheet, fou
 
 Two pages: the home page (`index.html`) and the open-source page (`open-source/index.html`). They share the header, the footer, the stylesheet and the scripts.
 
-**Names.** The systems built at Docs4D are described in plain words ("a medical conversational agent", "live clinical transcription", "an OCR service for patient documents", "the clinician dashboard", "the mobile app"). The names Docs4D gave its services must never appear on the site: not in text, ids, file names or the film. The checks kept outside this repository fail on them.
+**Names.** The systems built at Docs4D are described in plain words ("a medical conversational agent", "live clinical transcription", "an OCR service for patient documents", "the clinician dashboard", "the mobile app"). The names Docs4D gave its services must never appear on the site: not in text, ids, file names or the film. The checks kept outside this repository fail on them. The one exception is the CV file in `assets/cv/`, which keeps them.
 
 ## What is on the site
 
