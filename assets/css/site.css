@@ -1109,13 +1109,19 @@ html:not(.js) .how { display: none; }
 /* ---------------------------------------------------------------- cards */
 
 .card-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+	/* rows of up to three cards; a short row is centred, never left with an empty column */
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
 	gap: 1.5rem;
+	container-type: inline-size;
 	padding-top: clamp(1.4rem, 2.5vw, 2rem);
 	border-top: 1px solid var(--line-soft);
 }
 .card { display: flex; flex-direction: column; break-inside: avoid; }
+.card-grid > .card { flex: 0 0 100%; min-width: 0; }
+@container (min-width: 680px) { .card-grid > .card { flex-basis: calc((100% - 1.5rem) / 2); } }
+@container (min-width: 1032px) { .card-grid > .card { flex-basis: calc((100% - 3rem) / 3); } }
 .card h3 { font-size: 1.12rem; font-weight: 600; }
 .card > p:not(.kicker):not(.card-links) { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--muted); }
 .card .kicker { margin-top: 0.9rem; }
