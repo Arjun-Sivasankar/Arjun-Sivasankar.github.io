@@ -204,7 +204,7 @@ h3 {
 	margin: 0 0 1.1rem;
 	font-size: 0.88rem;
 	font-weight: 600;
-	color: var(--amber);
+	color: var(--amber-text);
 }
 
 .prose {
@@ -721,7 +721,7 @@ h3 {
 .sys-bracket { fill: none; stroke: var(--amber); stroke-opacity: 0.6; }
 
 .sys-metric {
-	fill: var(--amber);
+	fill: var(--amber-text);
 	font-size: 13px;
 	font-weight: 600;
 	text-anchor: middle;

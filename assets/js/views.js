@@ -50,7 +50,7 @@
 	if (!cards.length || !main || root.classList.contains('all-open')) { return; } /* ?all: one long page */
 	var ids = cards.map(function (a) { return a.dataset.project; });
 	var names = cards.map(function (a) { return a.querySelector('strong').textContent; });
-	var at = -1, homeY = 0, first = true;
+	var at = -1, homeY = -1, first = true;
 
 	var bar = el('nav', 'project-bar', '<a class="pb-back" href="#index"><span aria-hidden="true">←</span> All projects</a><span class="pb-at"></span><span class="pb-step"><a class="pb-prev"><span aria-hidden="true">←</span> <span class="pb-name"></span></a><a class="pb-next"><span class="pb-name"></span> <span aria-hidden="true">→</span></a></span>');
 	bar.setAttribute('aria-label', 'Projects');
@@ -102,9 +102,13 @@
 			if (t) { t.scrollIntoView({ behavior: first || was >= 0 ? 'instant' : 'smooth' }); }
 		} else {
 			/* back from a project: the cards are where they were, and its card has the focus */
-			window.scrollTo({ top: homeY, behavior: 'instant' });
 			var card = cards[was];
-			if (card && !first) { card.focus({ preventScroll: true }); }
+			if (homeY >= 0) { window.scrollTo({ top: homeY, behavior: 'instant' }); } else { D.getElementById('index').scrollIntoView({ behavior: 'instant' }); }
+			if (card && !first) {
+				card.focus({ preventScroll: true });
+				var r = card.getBoundingClientRect();
+				if (r.top < 0 || r.bottom > window.innerHeight) { card.scrollIntoView({ behavior: 'instant', block: 'center' }); }
+			}
 		}
 		first = false;
 	}
@@ -125,6 +129,9 @@
 	}, true);
 	window.addEventListener('hashchange', function () { route(D.activeElement === prev || D.activeElement === next); });
 	[prev, next].forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { if (a.hasAttribute('href')) { a.focus({ preventScroll: true }); } }); }); });
+	/* "Skip to content" inside a project goes to the top of that project, not to the front page */
+	var skip = D.querySelector('a.skip');
+	if (skip) { skip.addEventListener('click', function (e) { if (at >= 0) { e.preventDefault(); main.focus({ preventScroll: true }); toTop(); } }); }
 	if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
 	/* arrow keys step through the projects, Escape goes back to the cards */

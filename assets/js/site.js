@@ -59,7 +59,10 @@
 
 	/* The portrait is short, muted and plays once, so it also plays under reduced
 	   motion (decided in 42c37c4; do not gate it). Only the full-screen intro steps back. */
+	var heroWaits = false;
 	function startHero(fromTop) {
+		/* a project link opens with the hero hidden: the portrait waits until it shows */
+		if (reel && hero && !hero.offsetParent) { heroWaits = true; return; }
 		schedulePerimeter();
 		if (!reel) { return; }
 		heroReady = true;
@@ -85,6 +88,10 @@
 			}, delay);
 		});
 	}
+
+	window.addEventListener('viewchange', function () {
+		if (heroWaits && hero.offsetParent) { heroWaits = false; startHero(true); }
+	});
 
 	if (reel) {
 		forceMuted(reel);
@@ -395,7 +402,8 @@
 			skip.focus();
 		}
 		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape') { dismiss(); }
+			/* handled here, so the same key does not also close an open project */
+			if (event.key === 'Escape' && !done) { event.preventDefault(); dismiss(); }
 		});
 
 		var attempt = introVideo.play();
