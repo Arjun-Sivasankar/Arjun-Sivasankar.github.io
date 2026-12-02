@@ -48,9 +48,9 @@
 		return { go: go };
 	}
 
-	/* SuperDoc: Voice or Chat, with or without a failed rule-based check. A failed check
+	/* The conversational agent: Voice or Chat, with or without a failed rule-based check. A failed check
 	   ends at clinician review, and says nothing about what the patient got. */
-	function superDoc(root) {
+	function assistant(root) {
 		var mode = 'voice';
 		var fail = false;
 		var scene = setupScene(root, function () {
@@ -67,9 +67,9 @@
 		scene.go(0);
 	}
 
-	/* MedScribe: pressing Streaming or Chunked plays the words once, in the same time for
+	/* Live transcription: pressing Streaming or Chunked plays the words once, in the same time for
 	   both. Any step or mode change finishes them. Reduced motion shows them at once. */
-	function medScribe(root) {
+	function transcription(root) {
 		var mode = 'stream';
 		var timers = [];
 		var scene = setupScene(root, function () {
@@ -92,6 +92,6 @@
 		scene.go(0);
 	}
 
-	all('[data-scene="superdoc"]').forEach(superDoc);
-	all('[data-scene="medscribe"]').forEach(medScribe);
+	all('[data-scene="assistant"]').forEach(assistant);
+	all('[data-scene="transcription"]').forEach(transcription);
 }());

@@ -774,6 +774,10 @@
 				diagrams.forEach(function (diagram) { relayout(diagram.figure, phone.matches); diagram.measure(); });
 			};
 			if (phone.addEventListener) { phone.addEventListener('change', swap); } else { phone.addListener(swap); }
+			/* a project that was hidden when the page loaded is measured when it opens (views.js) */
+			window.addEventListener('viewchange', function () {
+				diagrams.forEach(function (diagram) { if (diagram.figure.offsetParent) { diagram.measure(); } });
+			});
 		}
 	}
 
@@ -793,7 +797,7 @@
 		var current;
 		function apply() {
 			var found = null;
-			items.forEach(function (el) { if (el.getBoundingClientRect().top <= line) { found = el; } });
+			items.forEach(function (el) { if (el.getClientRects().length && el.getBoundingClientRect().top <= line) { found = el; } }); /* hidden parts never count */
 			if (found !== current) { current = found; onChange(found); }
 		}
 		function build() {
@@ -810,7 +814,7 @@
 	}
 	window.__watchLine = watchLine;
 
-	var links = all('.nav-links a');
+	var links = all('.nav-links a[href^="#"]');
 
 	if (links.length && hasIO()) {
 		var byId = {};
@@ -820,7 +824,7 @@
 		var contact = document.querySelector('.section--cta');
 		var atContact = false;
 		var mark = function () {
-			var current = section && !atContact ? byId[section.id] : null;
+			var current = section && !atContact ? byId[section.classList.contains('chapter') ? 'index' : section.id] : null;
 			links.forEach(function (link) { link.classList.toggle('is-current', link === current); });
 		};
 
@@ -886,7 +890,7 @@
 		thread.textContent = '';
 		parts = []; head = null;
 		var cta = document.querySelector('.section--cta');
-		if (window.innerWidth < 900 || !hero || !cta) {
+		if (window.innerWidth < 900 || !hero || !cta || !hero.offsetParent) { /* no thread while a project is open */
 			thread.style.height = '0';
 			if (!nativeScroll) { update(); }
 			return;
