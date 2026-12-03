@@ -58,7 +58,7 @@
 	var perimeter = null;
 
 	/* The portrait is short, muted and plays once, so it also plays under reduced
-	   motion (decided in 42c37c4; do not gate it). Only the full-screen intro steps back. */
+	   motion (decided in 42c37c4; do not gate it). */
 	var heroWaits = false;
 	function startHero(fromTop) {
 		/* a project link opens with the hero hidden: the portrait waits until it shows */
@@ -113,8 +113,8 @@
 		});
 	}
 
-	/* ------------------------------------------------------------ the hero boundary
-	   Amber particles (data) stay inside a rounded box round the headline and portrait;
+	/* ------------------------------------------------------------ the hero's dots
+	   Amber particles stay inside an unseen rounded box round the headline and portrait;
 	   slate ones stay outside. Starts after the reel, settles still after about 8 s. */
 
 	var RADIUS = 28;
@@ -159,7 +159,7 @@
 		var TAU = Math.PI * 2, EDGE = 28, PUSH = 40, FLOW = 40;
 		var w = 0, h = 0, dpr = 1, B = null, C = null, cx = 0, cy = 0, hx = 0, hy = 0;
 		var nIn = 0, n = 0, X = null, Y = null;
-		var t = 0, glow = 0, cursor = null, onScreen = true, running = false, frame = 0, last = 0;
+		var t = 0, cursor = null, onScreen = true, running = false, frame = 0, last = 0;
 		var LIFE = 8, life = 0, settled = false;
 		var nv = [0, 0];
 
@@ -243,7 +243,7 @@
 					if (x < 0) { x += w; } else if (x > w) { x -= w; }
 					if (y < 0) { y += h; } else if (y > h) { y -= h; }
 				}
-				/* the guarantee: amber can never reach the line, slate can never cross it */
+				/* amber dots stay inside the box round the headline and portrait, slate ones outside */
 				d = sdf(x, y);
 				if (inside && d > -1.5) { normal(x, y); x -= nv[0] * (d + 1.5); y -= nv[1] * (d + 1.5); }
 				else if (!inside && d < 1.5) { normal(x, y); x += nv[0] * (1.5 - d); y += nv[1] * (1.5 - d); }
@@ -268,15 +268,8 @@
 		}
 
 		function draw() {
+			/* no line is drawn round the box (removed 3 Dec 2026): only the dots show */
 			ctx.clearRect(0, 0, w, h);
-			ctx.beginPath();
-			if (ctx.roundRect) { ctx.roundRect(B.l, B.t, B.r - B.l, B.b - B.t, RADIUS); }
-			else { ctx.rect(B.l, B.t, B.r - B.l, B.b - B.t); }
-			ctx.setLineDash([6, 8]);
-			ctx.lineWidth = 1;
-			ctx.strokeStyle = 'rgba(244,242,237,' + (0.16 + 0.4 * glow).toFixed(3) + ')';
-			ctx.stroke();
-			ctx.setLineDash([]);
 			dots(nIn, n, 'rgba(120,140,144,.35)', 1.2, false);
 			dots(0, nIn, 'rgba(231,155,60,.75)', 1.8, true);
 		}
@@ -291,9 +284,8 @@
 				step(dt * clamp((LIFE - life) / 2));
 				if (life >= LIFE) { settled = true; cursor = null; }
 			}
-			if (glow > 0) { glow = Math.max(0, glow - dt / 1.2); }
 			draw();
-			if (settled && glow === 0) { running = false; return; }
+			if (settled) { running = false; return; }
 			if (perf) {
 				measure('perimeter', t0);
 			}
@@ -301,7 +293,7 @@
 		}
 
 		function sync() {
-			var run = !reduced && (!settled || glow > 0) && onScreen && !document.hidden && !document.querySelector('dialog[open]');
+			var run = !reduced && !settled && onScreen && !document.hidden && !document.querySelector('dialog[open]');
 			if (run && !running) { running = true; last = performance.now(); frame = window.requestAnimationFrame(tick); }
 			else if (!run && running) { running = false; window.cancelAnimationFrame(frame); }
 		}
@@ -321,11 +313,6 @@
 				cursor = { x: event.clientX - r.left, y: event.clientY - r.top };
 			});
 			hero.addEventListener('pointerleave', function () { cursor = null; });
-			var em = hero.querySelector('h1 em');
-			var lift = function () { glow = 1; sync(); };
-			if (em) { em.addEventListener('mouseenter', lift); }
-			var actions = hero.querySelector('.hero-actions');
-			if (actions) { actions.addEventListener('focusin', lift); }
 			draw();
 		}
 
@@ -348,59 +335,8 @@
 		return { sync: sync };
 	}
 
-	/* ------------------------------------------------------------ intro */
-
-	var intro = document.getElementById('intro');
-	var introVideo = document.getElementById('intro-reel');
-	var skip = document.getElementById('intro-skip');
-	var seen = false;
-
-	try { seen = window.sessionStorage.getItem('intro-seen') === '1'; } catch (error) { seen = false; }
-
-	if (!intro || !introVideo || seen || reduced) {
-		if (intro) { intro.hidden = true; }
-		startHero(false);
-	} else {
-		var regions = [document.querySelector('.skip'), document.querySelector('header.nav'), document.querySelector('main'), document.querySelector('footer')];
-		var lock = function (on) {
-			regions.forEach(function (region) {
-				if (!region) { return; }
-				if (on) { region.setAttribute('inert', ''); region.setAttribute('aria-hidden', 'true'); }
-				else { region.removeAttribute('inert'); region.removeAttribute('aria-hidden'); }
-			});
-		};
-		var done = false;
-		var dismiss = function () {
-			if (done) { return; }
-			done = true;
-			try { window.sessionStorage.setItem('intro-seen', '1'); } catch (error) {}
-			intro.classList.add('is-out');
-			document.body.classList.remove('intro-running');
-			introVideo.pause();
-			lock(false);
-			window.setTimeout(function () { intro.hidden = true; layoutRails(); }, 850);
-			startHero(true);
-		};
-
-		intro.hidden = false;
-		document.body.classList.add('intro-running');
-		lock(true);
-		forceMuted(introVideo);
-
-		introVideo.addEventListener('ended', dismiss);
-		introVideo.addEventListener('error', dismiss);
-		if (skip) {
-			skip.addEventListener('click', dismiss);
-			skip.focus();
-		}
-		document.addEventListener('keydown', function (event) {
-			/* handled here, so the same key does not also close an open project */
-			if (event.key === 'Escape' && !done) { event.preventDefault(); dismiss(); }
-		});
-
-		var attempt = introVideo.play();
-		if (attempt && attempt.catch) { attempt.catch(dismiss); }
-	}
+	/* there is no full-screen intro: the portrait plays in the hero as soon as the page is ready */
+	startHero(false);
 
 	/* ------------------------------------------------------------ system diagrams */
 

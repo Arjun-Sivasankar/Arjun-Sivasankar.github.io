@@ -139,7 +139,7 @@
 	D.addEventListener('pointerdown', function (e) { down = e.target; });
 	D.addEventListener('keydown', function (e) {
 		var step = { ArrowLeft: -1, ArrowRight: 1, Escape: 0 }[e.key], t = e.target;
-		if (step === undefined || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || at < 0 || D.querySelector('dialog[open]') || D.body.classList.contains('intro-running')) { return; }
+		if (step === undefined || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || at < 0 || D.querySelector('dialog[open]')) { return; }
 		if (t !== D.body && t !== main && !bar.contains(t) && !(t.tagName === 'H3' && t.tabIndex === -1)) { return; }
 		/* a clicked sideways scroller keeps the keys */
 		for (var n = down; step && n && n !== D.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) { return; } }
