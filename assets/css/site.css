@@ -1891,8 +1891,7 @@ html:not(.js) .fab-side { display: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 
 /* ---------------------------------------------------------------- scroll-linked motion
-   One line at 58% of the viewport: the rail fills, the stack packet and the thread
-   head all sit on it. Native scroll timelines where supported, one JS fallback otherwise. */
+   One line at 58% of the viewport: the rail fill and the stack packet both sit on it. Native scroll timelines where supported, one JS fallback otherwise. */
 
 .scroll-native .timeline { view-timeline: --rail block; view-timeline-inset: 58% 42%; }
 /* the rail is inset 0.5rem at both ends, so the range is too: its fill ends exactly on the line */
@@ -1910,24 +1909,6 @@ html:not(.js) .fab-side { display: none; }
 
 /* the hero boundary: data inside stays inside */
 .hero-field { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-
-/* one request, the whole page */
-.thread { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 0; pointer-events: none; overflow: visible; }
-.thread path { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.thread .thread-track { stroke: var(--line-soft); stroke-dasharray: none; stroke-dashoffset: 0; }
-.thread circle { fill: var(--amber); }
-.scroll-native .thread path:not(.thread-track) { animation: thread-draw linear both; animation-timeline: scroll(root block); animation-range: var(--a) var(--b); }
-.scroll-native .thread circle { animation: thread-head linear both; animation-timeline: scroll(root block); animation-range: var(--a) var(--b); }
-@keyframes thread-draw { to { stroke-dashoffset: 0; } }
-@keyframes thread-head { to { transform: translateY(var(--len)); } }
-.thread-tick { display: none; }
-
-@media (max-width: 899px) {
-	.thread { display: none; }
-	.thread-tick { display: block; position: fixed; left: 0; top: 0; z-index: 40; width: 2px; height: 18px; background: var(--amber); pointer-events: none; }
-	.scroll-native .thread-tick { animation: tick-move linear both; animation-timeline: scroll(root block); }
-}
-@keyframes tick-move { to { transform: translateY(calc(100vh - 18px)); } }
 
 .is-delivered .btn-light { animation: delivered 0.9s var(--ease) 1; }
 @keyframes delivered { from { box-shadow: 0 0 0 0 var(--amber-wash); } 60% { box-shadow: 0 0 0 10px var(--amber-wash); } to { box-shadow: 0 0 0 10px rgb(var(--amber-rgb) / 0); } }
@@ -1970,9 +1951,6 @@ html:not(.js) .fab-side { display: none; }
 	/* the showcase widgets: results are drawn at once, nothing starts by itself */
 	li.is-sounding .lane-wave i { animation: none !important; transform: scaleY(0.8); }
 
-	/* scroll-linked motion moves only when the reader scrolls; the thread is simply drawn */
-	.thread path:not(.thread-track) { animation: none !important; stroke-dashoffset: 0 !important; }
-	.thread circle, .thread-tick { display: none !important; }
 }
 
 /* the narrowest phones: these three labels would fall just under 12 px */
@@ -2004,7 +1982,7 @@ html:not(.js) .fab-side { display: none; }
 	.inn-view { max-width: 30rem; }
 	.prose, .case-more p, .case-points, .timeline p, .stratum-tools, .roles dd, .creds p { color: #222; }
 	.strata-rail, .stratum::before { display: none; }
-	.hero-field, .thread, .thread-tick, .sys-controls, .film-btn, .race-controls, .rag-controls, .rag-nav, .fab-controls, .pose-controls, .paths-controls, .seg, .range, .how, .pr-label, .inn-nav, .fab-why { display: none !important; }
+	.hero-field, .sys-controls, .film-btn, .race-controls, .rag-controls, .rag-nav, .fab-controls, .pose-controls, .paths-controls, .seg, .range, .how, .pr-label, .inn-nav, .fab-why { display: none !important; }
 	.details > summary::before { display: none; }
 	.js .fab .trace:not(.is-shown) { display: grid; margin-top: 1rem; }
 	.trace--mistake, .fab-strip, .fab-side { display: none !important; }

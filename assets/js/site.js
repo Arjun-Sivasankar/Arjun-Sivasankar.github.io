@@ -279,14 +279,6 @@
 			ctx.setLineDash([]);
 			dots(nIn, n, 'rgba(120,140,144,.35)', 1.2, false);
 			dots(0, nIn, 'rgba(231,155,60,.75)', 1.8, true);
-			/* the port the request thread leaves from */
-			ctx.beginPath();
-			ctx.arc(B.l, B.b - RADIUS, 3, 0, TAU);
-			ctx.fillStyle = '#0a0908';
-			ctx.fill();
-			ctx.strokeStyle = 'rgba(244,242,237,.7)';
-			ctx.lineWidth = 1.2;
-			ctx.stroke();
 		}
 
 		function tick(now) {
@@ -386,7 +378,7 @@
 			document.body.classList.remove('intro-running');
 			introVideo.pause();
 			lock(false);
-			window.setTimeout(function () { intro.hidden = true; layoutThread(); }, 850);
+			window.setTimeout(function () { intro.hidden = true; layoutRails(); }, 850);
 			startHero(true);
 		};
 
@@ -881,108 +873,29 @@
 	lineWatch(all('.chapter-head .label'), 10, 'is-lit');
 	if (strata) { lineWatch(all('.stratum', strata), 30, 'is-lit'); }
 
-	/* ------------------------------------------------------------ one request, the whole page
-	   From 900 px: a thread from the hero port down the gutter to the contact button, with
-	   a stub to each chapter and a branch to the two rails, drawn by scroll position. */
+	/* ------------------------------------------------------------ the two rails
+	   The path rail and the stack rail are measured on layout changes only. */
 
-	var thread = null, tick = null, parts = [], head = null, rails = { room: 0 };
+	var rails = { room: 0 };
 
 	function docRect(el) {
 		var r = el.getBoundingClientRect();
 		return { l: r.left + window.scrollX, t: r.top + window.scrollY, w: r.width, h: r.height };
 	}
 
-	function layoutThread() {
+	function layoutRails() {
 		measureRails();
-		if (!thread) { if (!nativeScroll) { update(); } return; }
-		thread.textContent = '';
-		parts = []; head = null;
-		var cta = document.querySelector('.section--cta');
-		if (window.innerWidth < 900 || !hero || !cta || !hero.offsetParent) { /* no thread while a project is open */
-			thread.style.height = '0';
-			if (!nativeScroll) { update(); }
-			return;
-		}
-
-		thread.style.height = '0';
-		thread.style.height = document.documentElement.scrollHeight + 'px';
-		var mark = window.innerHeight * MARK;
-		var box = heroBox();
-		var x = Math.round(box.l + window.scrollX) + 0.5;
-		document.documentElement.style.setProperty('--thread-x', x + 'px'); /* the project rail sits on the thread */
-		var y0 = box.b + window.scrollY - RADIUS;
-		var y1 = docRect(cta).t;
-
-		function add(d, a, b) {
-			var track = document.createElementNS(SVGNS, 'path');
-			track.setAttribute('class', 'thread-track');
-			track.setAttribute('d', d);
-			var path = document.createElementNS(SVGNS, 'path');
-			path.setAttribute('d', d);
-			path.setAttribute('pathLength', '1');
-			path.style.setProperty('--a', a.toFixed(1) + 'px');
-			path.style.setProperty('--b', b.toFixed(1) + 'px');
-			thread.appendChild(track);
-			thread.appendChild(path);
-			parts.push({ el: path, a: a, b: b });
-		}
-		function branch(yLine, tx, ty) {
-			var a = yLine - mark;
-			add('M' + x + ',' + yLine + 'H' + tx.toFixed(1) + 'V' + ty.toFixed(1), a, a + window.innerHeight * 0.22);
-		}
-
-		add('M' + x + ',' + y0 + 'V' + y1, y0 - mark, y1 - mark);
-
-		all('.chapter-head .label').forEach(function (label) {
-			var l = docRect(label), y = Math.round(l.t + l.h / 2) + 0.5;
-			if (l.l - x >= 12) { add('M' + x + ',' + y + 'H' + (l.l - 5).toFixed(1), y - mark, y - mark + 40); }
-		});
-		if (timeline) {
-			var r = docRect(timeline);
-			branch(r.t + 4.5, r.l, r.t + 4.5);
-		}
-		if (rail) {
-			var s = docRect(rail), sx = s.l + s.w / 2;
-			if (s.h && sx - x >= 12) { branch(s.t, sx, s.t); }
-		}
-		var mail = cta.querySelector('.cta-actions .btn');
-		if (mail) {
-			var m = docRect(mail);
-			branch(y1, m.l + m.w / 2, m.t);
-		}
-
-		head = document.createElementNS(SVGNS, 'circle');
-		head.setAttribute('r', '4');
-		head.setAttribute('cx', x);
-		head.setAttribute('cy', y0);
-		head.style.setProperty('--a', (y0 - mark).toFixed(1) + 'px');
-		head.style.setProperty('--b', (y1 - mark).toFixed(1) + 'px');
-		head.style.setProperty('--len', (y1 - y0).toFixed(1) + 'px');
-		head._a = y0 - mark; head._b = y1 - mark; head._len = y1 - y0;
-		thread.appendChild(head);
 		if (!nativeScroll) { update(); }
 	}
 
-	if (hero && document.querySelector('.section--cta')) {
-		thread = document.createElementNS(SVGNS, 'svg');
-		thread.setAttribute('class', 'thread');
-		thread.setAttribute('aria-hidden', 'true');
-		thread.setAttribute('focusable', 'false');
-		document.body.insertBefore(thread, document.body.firstChild);
-		tick = document.createElement('span');
-		tick.className = 'thread-tick';
-		tick.setAttribute('aria-hidden', 'true');
-		document.body.appendChild(tick);
+	var reflow = debounce(layoutRails, 120);
+	layoutRails();
+	window.addEventListener('load', layoutRails);
+	if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutRails); }
+	if ('ResizeObserver' in window) { new ResizeObserver(reflow).observe(document.body); }
+	window.addEventListener('resize', reflow);
 
-		var reflow = debounce(layoutThread, 120);
-		layoutThread();
-		window.addEventListener('load', layoutThread);
-		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutThread); }
-		if ('ResizeObserver' in window) { new ResizeObserver(reflow).observe(document.body); }
-		window.addEventListener('resize', reflow);
-	}
-
-	/* the contact button rings once when the last branch is drawn */
+	/* the contact button rings once when the reader reaches it */
 	var mailButton = document.querySelector('.section--cta .cta-actions .btn');
 	if (mailButton && hasIO()) {
 		var arrived = new IntersectionObserver(function (entries) {
@@ -1008,13 +921,6 @@
 		var vh = window.innerHeight, mark = vh * MARK, y = window.scrollY;
 		if (rails.tl) { timeline.style.setProperty('--progress', clamp((y + mark - rails.tl.t - 8) / (rails.tl.h - 16)).toFixed(4)); }
 		if (rails.st) { strata.style.setProperty('--p', clamp((y + mark - rails.st.t) / rails.st.h).toFixed(4)); }
-		if (!reduced) {
-			parts.forEach(function (part) { part.el.style.strokeDashoffset = (1 - clamp((y - part.a) / (part.b - part.a))).toFixed(4); });
-			if (head) { head.style.transform = 'translateY(' + (clamp((y - head._a) / (head._b - head._a)) * head._len).toFixed(1) + 'px)'; }
-			if (tick) {
-				tick.style.transform = 'translateY(' + (clamp(rails.room > 0 ? y / rails.room : 0) * (vh - 18)).toFixed(1) + 'px)';
-			}
-		}
 		if (perf) { measure('scroll', t0); }
 	}
 
@@ -1023,11 +929,6 @@
 		window.addEventListener('scroll', function () {
 			if (!pending) { pending = true; window.requestAnimationFrame(function () { pending = false; update(); }); }
 		}, { passive: true });
-		if (!thread) {
-			window.addEventListener('resize', layoutThread);
-			if ('ResizeObserver' in window) { new ResizeObserver(debounce(layoutThread, 120)).observe(document.body); }
-		}
-		layoutThread();
 	}
 
 	/* ------------------------------------------------------------ windows the Back button closes
