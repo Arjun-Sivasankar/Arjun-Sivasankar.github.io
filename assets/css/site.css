@@ -31,7 +31,7 @@
 	--soft: rgb(var(--ink-rgb) / 0.56);
 	--line: rgb(var(--ink-rgb) / 0.16);
 	--line-soft: rgb(var(--ink-rgb) / 0.08);
-	--amber: #e79b3c; --amber-rgb: 231 155 60; --amber-text: #e79b3c;
+	--amber: #e79b3c; --amber-rgb: 231 155 60; --amber-text: #e79b3c; --amber-mark: #e79b3c;
 	--amber-wash: rgb(var(--amber-rgb) / 0.12);
 	--slate: #3c4749; --slate-rgb: 60 71 73;
 	--slate-deep: #15191a; --slate-deep-rgb: 21 25 26;
@@ -58,7 +58,7 @@
 	--soft: rgb(var(--ink-rgb) / 0.64);
 	--line: rgb(var(--ink-rgb) / 0.22);
 	--line-soft: rgb(var(--ink-rgb) / 0.11);
-	--amber: #cf7a14; --amber-rgb: 207 122 20; --amber-text: #9c5208;
+	--amber: #cf7a14; --amber-rgb: 207 122 20; --amber-text: #9c5208; --amber-mark: #c26f0e;
 	--amber-wash: rgb(var(--amber-rgb) / 0.14);
 	--slate: #a9b4b5; --slate-rgb: 169 180 181;
 	--slate-deep: #e3e7e6; --slate-deep-rgb: 227 231 230;
@@ -79,7 +79,7 @@
 		--soft: rgb(var(--ink-rgb) / 0.64);
 		--line: rgb(var(--ink-rgb) / 0.22);
 		--line-soft: rgb(var(--ink-rgb) / 0.11);
-		--amber: #cf7a14; --amber-rgb: 207 122 20; --amber-text: #9c5208;
+		--amber: #cf7a14; --amber-rgb: 207 122 20; --amber-text: #9c5208; --amber-mark: #c26f0e;
 		--amber-wash: rgb(var(--amber-rgb) / 0.14);
 		--slate: #a9b4b5; --slate-rgb: 169 180 181;
 		--slate-deep: #e3e7e6; --slate-deep-rgb: 227 231 230;
@@ -101,7 +101,7 @@
 	--soft: rgb(var(--ink-rgb) / 0.56);
 	--line: rgb(var(--ink-rgb) / 0.16);
 	--line-soft: rgb(var(--ink-rgb) / 0.08);
-	--amber: #e79b3c; --amber-rgb: 231 155 60; --amber-text: #e79b3c;
+	--amber: #e79b3c; --amber-rgb: 231 155 60; --amber-text: #e79b3c; --amber-mark: #e79b3c;
 	--amber-wash: rgb(var(--amber-rgb) / 0.12);
 	--slate: #3c4749; --slate-rgb: 60 71 73;
 	--slate-deep: #15191a; --slate-deep-rgb: 21 25 26;
@@ -828,7 +828,7 @@ h3 {
 .strip-title { margin: clamp(1.8rem, 3vw, 2.4rem) 0 0; font-size: 0.82rem; font-weight: 500; color: var(--soft); }
 .section--page .card-strip { padding-top: 0.9rem; border-top: 0; }
 
-/* twelve preview cards; the small drawings are decorative and never amber */
+/* twelve preview cards; each small drawing is decorative and carries one amber accent: the thing its project is about */
 .index { margin-top: clamp(1.2rem, 2.5vw, 1.8rem); }
 .index-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .index-grid li[hidden] { display: none; }
@@ -845,7 +845,7 @@ h3 {
 	text-decoration: none;
 	transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.index-grid a:hover, .index-grid a:focus-visible { border-color: var(--line); background: var(--raise); }
+.index-grid a:hover, .index-grid a:focus-visible { border-color: var(--amber-mark); background: var(--raise); }
 .pv { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; border-radius: 8px; background: var(--paper); }
 .pv-s { fill: none; stroke: var(--soft); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .pv-s--2 { stroke-width: 2.2; }
@@ -858,6 +858,17 @@ h3 {
 .pv-dot.pv-on { fill: var(--ink); }
 .pv-word { fill: none; stroke: rgb(var(--ink-rgb) / 0.4); stroke-width: 5; stroke-linecap: round; }
 .pv-word--on { stroke: rgb(var(--ink-rgb) / 0.62); }
+.pv-word--thin { stroke-width: 3.4; }
+.pv-word--faint { stroke: rgb(var(--ink-rgb) / 0.18); }
+.pv-wave { fill: none; stroke: rgb(var(--ink-rgb) / 0.4); stroke-width: 3.4; stroke-linecap: round; }
+.pv-ring { fill: none; stroke: rgb(var(--ink-rgb) / 0.2); stroke-width: 1; }
+.pv-halo { fill: rgb(var(--amber-rgb) / 0.2); }
+.pv .pv-a { fill: var(--amber-mark); }
+.pv .pv-as { fill: none; stroke: var(--amber-mark); stroke-width: 2.4; stroke-linecap: round; }
+.pv .pv-as--word { stroke-width: 5; }
+.pv .pv-as--tick { stroke-width: 3; }
+.pv-go { margin-left: auto; font-size: 1rem; line-height: 1; color: var(--soft); }
+.index-grid a:hover .pv-go, .index-grid a:focus-visible .pv-go { color: var(--amber-text); }
 .pv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.45rem; font-size: 0.78rem; color: var(--soft); }
 .index-grid .badge { white-space: normal; border-radius: 8px; }
 .index-grid strong { font-size: 1.08rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
@@ -870,6 +881,8 @@ h3 {
 		.index-grid li { animation: pv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 	}
 	.index-grid a { transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.3s var(--ease); }
+	.pv-go { transition: color 0.2s var(--ease), transform 0.3s var(--ease); }
+	.index-grid a:hover .pv-go, .index-grid a:focus-visible .pv-go { transform: translateX(3px); }
 	.index-grid a:hover, .index-grid a:focus-visible { transform: translateY(-3px); }
 }
 @media (max-width: 899px) { .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1930,7 +1943,7 @@ html:not(.js) .fab-side { display: none; }
 
 @media print {
 	.project-bar, .project-rail, .project-list { display: none !important; }
-	.pv-f, .pv-dot.pv-f { fill: #999; } .pv-dot { fill: #ccc; } .pv-word { stroke: #aaa; } .pv-word--on { stroke: #666; }
+	.pv-f, .pv-dot.pv-f { fill: #999; } .pv-dot { fill: #ccc; } .pv-word { stroke: #aaa; } .pv-word--on { stroke: #666; } .pv .pv-a { fill: #333; } .pv .pv-as { stroke: #333; } .pv-halo, .pv-go { display: none; }
 	/* the same tokens, inverted to ink on paper, so every text and diagram label stays legible */
 	:root {
 		--paper: #fff; --surface: #fff; --track: #fff; --raise: #f2f2f2; --ink: #111; --muted: #333; --soft: #555;
