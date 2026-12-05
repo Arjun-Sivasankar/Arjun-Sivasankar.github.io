@@ -10,7 +10,7 @@
 
 	var header = D.querySelector('header.nav');
 	if (header && window.ResizeObserver) {
-		new ResizeObserver(function () { root.style.setProperty('--nav-h', header.offsetHeight + 'px'); }).observe(header);
+		new ResizeObserver(function () { window.requestAnimationFrame(function () { root.style.setProperty('--nav-h', header.offsetHeight + 'px'); }); }).observe(header);
 	}
 
 	/* ------------------------------------------------------------ light and dark */
@@ -95,6 +95,10 @@
 		window.dispatchEvent(new Event('viewchange'));
 		if (t) { for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) { d.open = true; } }
 		if (i >= 0) {
+			/* a project that leaves the screen half empty shows its details at once */
+			var more = D.getElementById(ids[i]).querySelector('details[data-project-details]');
+			if (more && !more.open && !more._seen && root.scrollHeight <= window.innerHeight + 4 && window.innerWidth >= 900) { more.open = true; window.dispatchEvent(new Event('resize')); }
+			if (more) { more._seen = true; }
 			var head = D.getElementById(ids[i]).querySelector('h3');
 			if (t && t.id !== ids[i]) { t.scrollIntoView({ behavior: 'instant' }); } else { toTop(); if (first) { window.addEventListener('load', function () { if (at === i) { toTop(); } }); } }
 			if (head && !keepFocus && !first) { head.tabIndex = -1; head.focus({ preventScroll: true }); }

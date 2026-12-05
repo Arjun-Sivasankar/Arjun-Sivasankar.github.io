@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=28">
+<link rel="stylesheet" href="/assets/css/site.css?v=29">
 <script>(function (d) { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } d.setAttribute('data-theme', t); d.className += ' js' + (/[?&]all\b/.test(location.search) ? ' all-open' : /^#p-/.test(location.hash) ? ' view-project' : ''); }(document.documentElement));</script>
 </head>
 <body>
@@ -654,8 +654,13 @@
 				</div>
 			</article>
 
-			<div class="card-strip">
-				<article class="card card--row" id="p-aip">
+			<article class="case" id="p-aip" aria-labelledby="case-aip">
+				<div class="case-intro">
+					<p class="kicker">Research · IEEE ACDSA 2024 <span class="badge">Related code public</span></p>
+					<h3 id="case-aip">Predicting when memory will be touched next</h3>
+					<p class="hook">Neural networks that predict when memory will be touched next, so the hardware can act before the access instead of after it.</p>
+				</div>
+				<figure class="case-visual drawing">
 					<svg class="card-visual" viewBox="0 40 320 132" role="img" aria-labelledby="card-aip-t">
 						<title id="card-aip-t">Memory accesses as ticks on a time axis, with a bracket marking the predicted interval to the next access.</title>
 						<path class="cv-axis" d="M20,130 H300"/>
@@ -665,14 +670,25 @@
 						<text class="cv-text" x="221" y="64" text-anchor="middle">next interval?</text>
 						<text class="cv-note cv-note--start" x="20" y="160">time</text>
 					</svg>
-					<div>
-						<p class="kicker">Research · IEEE ACDSA 2024 · related code public</p>
-						<h3>Access interval prediction</h3>
-						<p>Neural networks that predict when memory will be touched next, so the hardware can act before the access instead of after it. Keras with Optuna; co-author of the IEEE paper.</p>
+					<figcaption class="fine">A drawing of the idea: past accesses as ticks, and the interval the network has to predict. The results are in the paper.</figcaption>
+				</figure>
+				<div class="case-more">
+					<div class="case-action">
 						<p class="card-links"><a href="https://doi.org/10.1109/ACDSA59508.2024.10467779">Paper (DOI)</a> <a href="https://github.com/Arjun-Sivasankar/AIP">Related code</a></p>
 					</div>
-				</article>
-			</div>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>Research at the Vodafone Chair Mobile Communication Systems, TU Dresden: access interval prediction for hardware accelerators.</p>
+						<h4>What I built</h4>
+						<ul class="case-points">
+							<li>PyTorch and TensorFlow/Keras time-series models that forecast memory-access intervals, tuned with Optuna.</li>
+							<li>PyTorch quantization-aware training pipelines, to check model accuracy below 8 bits.</li>
+							<li>Co-author of the IEEE ACDSA 2024 paper, with S. Friedrich, E. Matúš and G. Fettweis.</li>
+							<li>The public repository is the Keras/TensorFlow implementation with Optuna.</li>
+						</ul>
+					</details>
+				</div>
+			</article>
 		</div>
 	</section>
 
@@ -728,8 +744,13 @@
 				</div>
 			</article>
 
-			<div class="card-grid">
-				<article class="card" id="p-cardio">
+			<article class="case" id="p-cardio" aria-labelledby="case-cardio">
+				<div class="case-intro">
+					<p class="kicker">Personal project · research prototype <span class="badge">Public code</span></p>
+					<h3 id="case-cardio">CardioMetabolic-Agents: specialists that keep their disagreements visible</h3>
+					<p class="hook">LangGraph specialists for cardiology, diabetes and hypertension. Each sees the earlier assessments, and an explicit consensus step keeps their disagreements visible.</p>
+				</div>
+				<figure class="case-visual drawing">
 					<svg class="card-visual" viewBox="0 0 320 200" role="img" aria-labelledby="sys-cardio-title">
 						<title id="sys-cardio-title">CardioMetabolic-Agents: a case goes to a router, an evidence search, the primary specialist, the next specialists in order, and a consensus plan.</title>
 						<path class="cv-line" d="M152,36 H168 M236,54 V82 M168,100 H152 M84,118 V146 M152,164 H168"/>
@@ -740,12 +761,28 @@
 						<rect class="cv-pane" x="16" y="146" width="136" height="36" rx="10"/><text class="cv-text" x="84" y="169" text-anchor="middle">Next specialists</text>
 						<rect class="cv-pane cv-pane--check" x="168" y="146" width="136" height="36" rx="10"/><text class="cv-text cv-text--strong" x="236" y="169" text-anchor="middle">Consensus plan</text>
 					</svg>
-					<p class="kicker">Personal project · research prototype · code public</p>
-					<h3>CardioMetabolic-Agents</h3>
-					<p>LangGraph specialists for cardiology, diabetes and hypertension. Each sees the earlier assessments, and an explicit consensus step keeps their disagreements visible. Guideline data are illustrative summaries, not official text.</p>
-					<p class="card-links"><a href="https://github.com/Arjun-Sivasankar/CardioMetabolic-Agents">Code</a> <a href="#p-assistant">Related: the conversational agent</a></p>
-				</article>
-			</div>
+					<figcaption class="fine">The order of the steps, from the case to the consensus plan.</figcaption>
+				</figure>
+				<div class="case-more">
+					<div class="case-limits">
+						<h4>Scope and limits</h4>
+						<p class="fine">A research prototype. Guideline data are illustrative summaries, not official text.</p>
+					</div>
+					<div class="case-action">
+						<p class="card-links"><a href="https://github.com/Arjun-Sivasankar/CardioMetabolic-Agents">Code</a> <a href="#p-assistant">Related: the conversational agent</a></p>
+					</div>
+					<details class="details" data-project-details>
+						<summary>Details</summary>
+						<p>A multi-agent medical consultation prototype with a Streamlit interface.</p>
+						<h4>How a case moves through it</h4>
+						<ul class="case-points">
+							<li>A router reads the case and an evidence search runs.</li>
+							<li>The primary specialist gives the first assessment, and the next specialists follow in order, each seeing what came before.</li>
+							<li>A consensus step builds the plan and keeps the disagreements in view.</li>
+						</ul>
+					</details>
+				</div>
+			</article>
 			<p class="more"><a class="link-arrow" href="https://github.com/Arjun-Sivasankar">Older coursework and experiments: more on GitHub <span aria-hidden="true">↗</span></a></p>
 		</div>
 	</section>
@@ -901,6 +938,6 @@
 <script src="/assets/js/site.js?v=25" defer></script>
 <script src="/assets/js/showcase.js?v=5" defer></script>
 <script src="/assets/js/scenes.js?v=1" defer></script>
-<script src="/assets/js/views.js?v=3" defer></script>
+<script src="/assets/js/views.js?v=4" defer></script>
 </body>
 </html>
