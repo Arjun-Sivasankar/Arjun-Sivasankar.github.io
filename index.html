@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=27">
+<link rel="stylesheet" href="/assets/css/site.css?v=28">
 <script>(function (d) { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } d.setAttribute('data-theme', t); d.className += ' js' + (/[?&]all\b/.test(location.search) ? ' all-open' : /^#p-/.test(location.hash) ? ' view-project' : ''); }(document.documentElement));</script>
 </head>
 <body>
@@ -786,8 +786,22 @@
 						<p class="chips"><a class="chip" href="#p-assistant">Conversational agent</a><a class="chip" href="#p-transcription">Live transcription</a><a class="chip" href="#p-ocr">Document OCR</a><a class="chip" href="#p-retrieval">Retrieval</a></p>
 					</li>
 				</ol>
-				<details class="details">
-					<summary>What each role involved</summary>
+			</div>
+
+			<div id="education" class="about-block">
+				<ul class="ledger">
+					<li><h3>M.Sc. Computational Modeling and Simulation</h3><p>TU Dresden · Oct 2022 to Jan 2026 · grade 1.7</p></li>
+					<li><h3>B.Tech. Mechanical Engineering</h3><p>Manipal Institute of Technology · Sep 2016 to Aug 2020 · CGPA 8.81 of 10</p></li>
+					<li><h3><a href="https://doi.org/10.1109/ACDSA59508.2024.10467779">Enlarging the time budget for neural network based predictors for access interval prediction</a></h3><p>Paper · IEEE ACDSA 2024</p></li>
+					<li><h3>A System for Ejection</h3><p>Indian patent · granted Feb 2024</p></li>
+					<li><h3>Rising Star Award 2021</h3><p>Award · L&amp;T Technology Services</p></li>
+				</ul>
+			</div>
+
+			<div class="about-block">
+				<details class="details about-more">
+					<summary>Roles, stack and credentials in full</summary>
+					<h3 class="about-title">What each role involved</h3>
 					<dl class="roles">
 						<div><dt>Docs4D, Mar 2026 to Nov 2026</dt><dd>Self-hosted LLMs, retrieval, agents, voice and OCR for regulated clinical products: a medical conversational agent, piloted with a university hospital, plus live clinical transcription, a document OCR service and a clinician dashboard. ISO 14971 risk assessment along the IEC 62304 lifecycle, documented in a GitLab docs-as-code pipeline with linting, merge-request previews and releases. The services ran as FastAPI microservices in Docker, on a Supabase (PostgreSQL) backend with SQL migrations and row-level security policies.</dd></div>
 						<div><dt>Vodafone Group Services, Innovation Centre, Nov 2024 to Sep 2025</dt><dd>Six months as an intern, then five as a student assistant. LLM agents and MCP servers with enterprise customers on Azure OpenAI and Azure AI Foundry, multi-agent architectures for Vodafone Assist, an invoice extraction workflow, and the on-premise 6G-HEALTH transcription service.</dd></div>
@@ -795,12 +809,8 @@
 						<div><dt>L&amp;T Technology Services, Jan 2021 to Aug 2022</dt><dd>In the Interface Management department, automated the extraction of CAD part and BOM data from Windchill PLM with Selenium and an Excel VBA macro, cutting reporting lead time by 25%. Wrote a Python network-analysis tool that built Design Structure Matrices from correlation data to classify wind-turbine interfaces by criticality, and validated it with Power BI dashboards, alongside CAD and FMEA work for Vestas.</dd></div>
 						<div><dt>Gannet Engineering, Jan 2020 to May 2020</dt><dd>Bachelor's thesis. Planned engine test points with design of experiments and built regression and machine-learning models of NOx and soot emissions, including XGBoost and LightGBM. The selected model met the target of under 10% prediction error, and the NOx and soot trade-off was then optimized in Cal-G.</dd></div>
 					</dl>
-				</details>
-			</div>
-
-			<div id="stack" class="about-block">
-				<details class="details">
-					<summary>The stack, layer by layer, with the projects that use it</summary>
+					<div id="stack">
+					<h3 class="about-title">The stack, layer by layer, with the projects that use it</h3>
 					<div class="strata strata--strip" data-strata>
 					<div class="strata-rail" aria-hidden="true"><span class="strata-packet"></span></div>
 					<ol class="strata-list">
@@ -813,6 +823,7 @@
 						<li class="stratum stratum--spine"><h4>Evaluation and compliance, around every layer</h4><p class="stratum-tools">RAGAS, LLM-as-judge, Langfuse, rule-based validation, ISO 14971 and IEC 62304</p><p class="chips"><a class="chip" href="#p-assistant">Conversational agent</a><a class="chip" href="/open-source/#p-rag">clinical-rag-eval</a><a class="chip" href="/open-source/#p-fhir">fhir-agent-bench</a></p></li>
 					</ol>
 				</div>
+					</div>
 					<h3 class="about-title">Every tool, by layer</h3>
 					<dl class="roles">
 						<div><dt>Interface</dt><dd>Next.js, React, TypeScript, mobile app integration, Streamlit in personal projects</dd></div>
@@ -826,17 +837,15 @@
 						<div><dt>Versioning</dt><dd>Git LFS for versioned training data, Langfuse prompt management</dd></div>
 						<div><dt>Coding agents, daily</dt><dd>Claude Code, Codex, OpenCode</dd></div>
 					</dl>
+					<h3 class="about-title">Education, paper, patent and awards in full</h3>
+					<ul class="creds">
+						<li><p class="kicker">TU Dresden · Oct 2022 to Jan 2026 · grade 1.7</p><h4>M.Sc. Computational Modeling and Simulation</h4><p>Computational Engineering track, focused on machine learning, deep learning and data science. Thesis on knowledge-graph and neuro-symbolic diagnosis prediction.</p></li>
+						<li><p class="kicker">Manipal Institute of Technology · Sep 2016 to Aug 2020 · CGPA 8.81 of 10</p><h4>B.Tech. Mechanical Engineering</h4><p>Minor in Machine Design. Thesis on optimizing engine emissions with numerical modelling, design of experiments and machine learning.</p></li>
+						<li><p class="kicker">IEEE ACDSA 2024 · paper</p><h4><a href="https://doi.org/10.1109/ACDSA59508.2024.10467779">Enlarging the time budget for neural network based predictors for access interval prediction</a></h4><p>Friedrich, Sivasankar, Matúš, Fettweis.</p></li>
+						<li><p class="kicker">Indian patent · granted Feb 2024</p><h4>A System for Ejection</h4><p>Application 201941044944, filed Nov 2019. A canister-aided gas ejection mechanism.</p></li>
+						<li><p class="kicker">Awards</p><h4>Rising Star Award 2021, L&amp;T Technology Services</h4><p>Also On the Spot Recognition at the Spaceport America Cup 2019 (launch vehicle design), and Recognition of Leadership at Manipal for leading thrustMIT's team of 24 as Mechanical Head.</p></li>
+					</ul>
 				</details>
-			</div>
-
-			<div id="education" class="about-block">
-				<ul class="creds">
-					<li><p class="kicker">TU Dresden · Oct 2022 to Jan 2026 · grade 1.7</p><h3>M.Sc. Computational Modeling and Simulation</h3><p>Computational Engineering track, focused on machine learning, deep learning and data science. Thesis on knowledge-graph and neuro-symbolic diagnosis prediction.</p></li>
-					<li><p class="kicker">Manipal Institute of Technology · Sep 2016 to Aug 2020 · CGPA 8.81 of 10</p><h3>B.Tech. Mechanical Engineering</h3><p>Minor in Machine Design. Thesis on optimizing engine emissions with numerical modelling, design of experiments and machine learning.</p></li>
-					<li><p class="kicker">IEEE ACDSA 2024 · paper</p><h3><a href="https://doi.org/10.1109/ACDSA59508.2024.10467779">Enlarging the time budget for neural network based predictors for access interval prediction</a></h3><p>Friedrich, Sivasankar, Matúš, Fettweis.</p></li>
-					<li><p class="kicker">Indian patent · granted Feb 2024</p><h3>A System for Ejection</h3><p>Application 201941044944, filed Nov 2019. A canister-aided gas ejection mechanism.</p></li>
-					<li><p class="kicker">Awards</p><h3>Rising Star Award 2021, L&amp;T Technology Services</h3><p>Also On the Spot Recognition at the Spaceport America Cup 2019 (launch vehicle design), and Recognition of Leadership at Manipal for leading thrustMIT's team of 24 as Mechanical Head.</p></li>
-				</ul>
 			</div>
 		</div>
 	</section>

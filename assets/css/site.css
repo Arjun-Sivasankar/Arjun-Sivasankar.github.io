@@ -1669,11 +1669,25 @@ html:not(.js) .fab-side { display: none; }
 .stratum.is-lit::before, html:not(.js) .stratum::before { background: var(--amber); border-color: var(--amber); }
 @media (max-width: 900px) { .stratum { grid-template-columns: minmax(0, 1fr); } }
 
+/* About: the credentials as a ledger, one line each */
+.ledger { display: grid; }
+.ledger li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0.2rem 2rem; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid var(--line-soft); }
+.ledger li:first-child { border-top: 0; padding-top: 0; }
+.ledger li:last-child { padding-bottom: 0; }
+.ledger h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.ledger p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 700px) { .ledger li { grid-template-columns: 1fr; } }
+#about .chip { font-size: 0.8125rem; }
+.about-more > .about-title { margin-top: 1.6rem; }
+.about-more > #stack > .about-title { margin-top: 1.6rem; }
+.about-more > .creds { margin-top: 1rem; }
+.about-more[open] { padding-bottom: 0.4rem; }
+
 .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem 1.5rem; }
 .creds li { padding-top: 0.9rem; border-top: 1px solid var(--line-soft); }
-.creds h3 { font-size: 0.98rem; line-height: 1.35; }
-.creds h3 a { text-decoration: none; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; }
-.creds h3 a:hover { background-image: linear-gradient(var(--amber), var(--amber)); }
+.creds h4 { margin: 0; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+.creds h4 a, .ledger h3 a { text-decoration: none; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; }
+.creds h4 a:hover, .ledger h3 a:hover { background-image: linear-gradient(var(--amber), var(--amber)); }
 .creds p:not(.kicker) { margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--muted); }
 .creds .kicker { margin-bottom: 0.35rem; }
 
