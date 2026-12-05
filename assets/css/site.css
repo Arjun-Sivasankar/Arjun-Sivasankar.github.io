@@ -361,6 +361,7 @@ h3 {
 }
 
 /* phones: one row. The mark is the home link, contact is an envelope, and the links scroll sideways only where they cannot fit (a fade says there is more) */
+.btn-word { display: inline-flex; align-items: center; gap: 0.5rem; }
 .btn-icon { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) {
 	.nav-inner { flex-wrap: nowrap; height: 56px; padding-block: 0; gap: 0.5rem; }
@@ -1907,9 +1908,6 @@ html:not(.js) .fab-side { display: none; }
 /* the ribbon is horizontal from 900 px, so its fill is a one-off transition, not scroll-scrubbed */
 @media (min-width: 900px) { .scroll-native .timeline--ribbon::after { animation: none; } }
 
-/* the hero's drifting dots */
-.hero-field { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-
 .is-delivered .btn-light { animation: delivered 0.9s var(--ease) 1; }
 @keyframes delivered { from { box-shadow: 0 0 0 0 var(--amber-wash); } 60% { box-shadow: 0 0 0 10px var(--amber-wash); } to { box-shadow: 0 0 0 10px rgb(var(--amber-rgb) / 0); } }
 
@@ -1981,7 +1979,7 @@ html:not(.js) .fab-side { display: none; }
 	.inn-view { max-width: 30rem; }
 	.prose, .case-more p, .case-points, .timeline p, .stratum-tools, .roles dd, .creds p { color: #222; }
 	.strata-rail, .stratum::before { display: none; }
-	.hero-field, .sys-controls, .film-btn, .race-controls, .rag-controls, .rag-nav, .fab-controls, .pose-controls, .paths-controls, .seg, .range, .how, .pr-label, .inn-nav, .fab-why { display: none !important; }
+	.sys-controls, .film-btn, .race-controls, .rag-controls, .rag-nav, .fab-controls, .pose-controls, .paths-controls, .seg, .range, .how, .pr-label, .inn-nav, .fab-why { display: none !important; }
 	.details > summary::before { display: none; }
 	.js .fab .trace:not(.is-shown) { display: grid; margin-top: 1rem; }
 	.trace--mistake, .fab-strip, .fab-side { display: none !important; }
