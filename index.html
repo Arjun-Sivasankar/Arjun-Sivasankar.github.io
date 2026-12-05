@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=32">
+<link rel="stylesheet" href="/assets/css/site.css?v=33">
 <script>(function (d) { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } d.setAttribute('data-theme', t); d.className += ' js' + (/[?&]all\b/.test(location.search) ? ' all-open' : /^#p-/.test(location.hash) ? ' view-project' : ''); }(document.documentElement));</script>
 </head>
 <body>
@@ -330,6 +330,12 @@
 					<p class="fine">The sentence, its pace and the grey bars are illustrative. No measured latency is shown.</p>
 				</figure>
 				<div class="case-more">
+					<div class="case-action">
+						<a class="film-btn" href="/assets/video/transcription-film.mp4" data-film="transcription">
+							<span class="film-btn-thumb" aria-hidden="true"><img src="/assets/img/transcription-film-poster-calm.jpg" alt="" width="1920" height="1080" loading="lazy"></span>
+							<span class="film-btn-text">Watch the film<small>One conversation, from speech to a structured note. 33&nbsp;s · silent</small></span>
+						</a>
+					</div>
 					<details class="details" data-project-details>
 						<summary>Details</summary>
 						<p>After the conversation, a separate speaker diarization module produced a speaker-segmented transcript. Named entity recognition and LLM structured output turned it into a SOAP note. Each clinic's data was kept isolated from every other clinic's.</p>
@@ -918,6 +924,20 @@
 			<source src="/assets/video/agent-film.mp4" type="video/mp4">
 		</video>
 		<p class="film-note" id="film-desc">The film follows one illustrative question. An older patient asks the agent whether to take her evening dose after a high blood-pressure reading. Her speech is transcribed, a model fine-tuned for medical conversations takes the question, a passage from a clinical guideline is retrieved and cited, and rule-based checks and an evaluation agent clear the answer before it is spoken back. A second answer that fails a check is flagged for a clinician to review. No real patient data is used. The agent was developed at Docs4D.</p>
+	</div>
+</dialog>
+
+<dialog class="film" id="film-transcription" aria-label="Live transcription film" aria-describedby="film-desc-transcription">
+	<div class="film-bar">
+		<p class="film-meta">33&nbsp;s · silent</p>
+		<button class="film-full" type="button">Full screen</button>
+		<button class="film-close" type="button" aria-label="Close the film">Close</button>
+	</div>
+	<div class="film-frame">
+		<video controls playsinline preload="none" data-poster="/assets/img/transcription-film-poster-calm.jpg">
+			<source src="/assets/video/transcription-film.mp4" type="video/mp4">
+		</video>
+		<p class="film-note" id="film-desc-transcription">A silent animated film of about thirty-three seconds, with an illustrative scenario and no real patient data. In a consulting room, an illustrated clinician and patient sit at a desk with a monitor between them. The clinician speaks, and her words appear on the monitor one by one while she is still speaking. The patient answers, and his words join the text. Then the same sentence is transcribed two ways under one voice line. In the lane marked Chunked, faster-whisper, used at first, the text arrives in blocks after a wait. In the lane marked Streaming, NVIDIA Parakeet, each word arrives as it is said. The pace is illustrative: no measured latency is shown. Next, after the conversation, a separate module labels each line Speaker 1 or Speaker 2. Key terms are then underlined and drop into a SOAP note, whose Subjective, Objective, Assessment and Plan lines fill in. The end card reads: Live clinical transcription. Text on screen while the clinician was still speaking. Built on open-source models. Each clinic's data kept isolated.</p>
 	</div>
 </dialog>
 

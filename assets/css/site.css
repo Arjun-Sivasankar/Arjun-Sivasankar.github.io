@@ -633,6 +633,7 @@ h3 {
 .case .tags { margin-top: 1.4rem; }
 .case-action { margin-top: 1.2rem; }
 .case-action .film-btn { margin-top: 0; }
+#p-transcription .film-btn { max-width: 28rem; }
 .case-links { margin-top: 0.8rem; }
 .case-links > * + * { margin-top: 0.5rem; }
 .case-links .twin:first-child, .case-links .card-links:first-child { margin-top: 0; }
