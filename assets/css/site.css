@@ -127,6 +127,7 @@ html {
 }
 @media (max-width: 880px) { html { --nav-h: 108px; } }
 @media (max-width: 600px) { html { --nav-h: 56px; } }
+@media (max-width: 359px) { html { --nav-h: 94px; } }
 
 body {
 	margin: 0;
@@ -360,7 +361,7 @@ h3 {
 	.brand-text small { display: none; }
 }
 
-/* phones: one row. The mark is the home link, contact is an envelope, and the links scroll sideways only where they cannot fit (a fade says there is more) */
+/* phones: one row. The mark is the home link and contact is an envelope */
 .btn-word { display: inline-flex; align-items: center; gap: 0.5rem; }
 .btn-icon { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) {
@@ -373,7 +374,14 @@ h3 {
 	.nav .btn-icon { display: block; }
 }
 @media (max-width: 374px) {
-	.nav-links { padding-right: 1.2rem; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+	.nav-inner { gap: 0.3rem; }
+	.nav-links { gap: 0.45rem; }
+}
+/* under 360 px three links cannot share the row: they get the second row to themselves, all in view */
+@media (max-width: 359px) {
+	.nav-inner { flex-wrap: wrap; height: auto; padding-block: 0.3rem 0; gap: 0 0.5rem; }
+	.nav .nav-links { order: 3; flex: 0 0 100%; gap: 1.1rem; font-size: 0.84rem; }
+	.nav .theme-toggle { margin-left: auto; }
 }
 
 /* ---------------------------------------------------------------- hero */
